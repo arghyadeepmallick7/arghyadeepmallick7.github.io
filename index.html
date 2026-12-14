@@ -51,7 +51,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .status{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;background:#ffffff06;font-size:.82rem;color:var(--dim);margin-bottom:2rem}
 .status i{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);animation:pulse 2s infinite}
 @keyframes pulse{50%{opacity:.35}}
-.mega{font-family:var(--display);font-weight:800;font-size:clamp(4.5rem,19vw,17rem);line-height:.82;letter-spacing:-.06em;
+.mega{font-family:var(--display);font-weight:800;font-size:clamp(3rem,calc((min(100vw,1240px) - 5rem) / 4.9),17rem);white-space:nowrap;line-height:.82;letter-spacing:-.06em;
   background:linear-gradient(180deg,#fff 20%,#6b6880 110%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 .mega span{display:inline-block}
 .hero-row{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:end;margin-top:2rem;border-top:1px solid var(--line);padding-top:1.6rem}
@@ -215,7 +215,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 /* ===== extra UI ===== */
 #progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--accent),var(--accent2))}
-.ring{position:fixed;width:34px;height:34px;border:1px solid #ffffff55;border-radius:50%;pointer-events:none;z-index:250;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,border-color .25s;mix-blend-mode:difference}
+.ring{opacity:0;position:fixed;width:34px;height:34px;border:1px solid #ffffff55;border-radius:50%;pointer-events:none;z-index:250;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,border-color .25s;mix-blend-mode:difference}
 .ring.hover{width:64px;height:64px;background:#fff;border-color:#fff}
 @media(hover:none){.ring{display:none}}
 .nav .hire{background:var(--text);color:#000;font-weight:600}
@@ -327,6 +327,63 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   .socials{grid-template-columns:1fr 1fr}
   .nav .hide{display:none}
 }
+
+/* ===== Light theme ===== */
+html[data-theme=light]{--bg:#f3f2f8;--bg2:#ffffff;--line:#e1dfea;--text:#14131c;--dim:#5f5d72;--hot:#3fae2a}
+html[data-theme=light] body::after{opacity:.035}
+html[data-theme=light] .mega{background:linear-gradient(180deg,#14131c 25%,#8d8aa6 115%);-webkit-background-clip:text;background-clip:text}
+html[data-theme=light] .nav{background:rgba(255,255,255,.7);box-shadow:0 8px 30px rgba(40,30,90,.08)}
+html[data-theme=light] .nav a:hover{background:#14131c0d}
+html[data-theme=light] .nav .k kbd{background:#14131c10}
+html[data-theme=light] .btn.solid,html[data-theme=light] .nav .hire{color:#fff}
+html[data-theme=light] .btn.solid:hover,html[data-theme=light] .nav .hire:hover{color:#000}
+html[data-theme=light] .toast{color:#fff}
+html[data-theme=light] .card,html[data-theme=light] .w,html[data-theme=light] .pstep,html[data-theme=light] .terminal{box-shadow:0 10px 30px rgba(40,30,90,.06)}
+html[data-theme=light] .card:hover,html[data-theme=light] .w:hover{border-color:#14131c30}
+html[data-theme=light] .terminal .bar i{background:#d9d7e3}
+html[data-theme=light] .orbit .ringo{border-color:#14131c1f}
+html[data-theme=light] .orbit .ringo span{background:#fff}
+html[data-theme=light] .face b{background:#14131c40}
+html[data-theme=light] .pstep::after{color:#14131c08}
+html[data-theme=light] .cursor-glow{background:radial-gradient(circle,rgba(167,139,250,.22),transparent 65%)}
+html[data-theme=light] #cmdk .panel{background:#fff}
+html[data-theme=light] #cmdk li.on{background:#14131c0b}
+html[data-theme=light] .heart{background:#14131c06}
+html[data-theme=light] #hire{background:rgba(230,229,240,.55)}
+html[data-theme=light] .hm{--ink:#1b1b2b;--muted:#5d5d78;--field:rgba(255,255,255,.65);--edge:rgba(85,87,127,.18);
+  background:radial-gradient(120% 60% at 50% -10%,rgba(255,255,255,.9),transparent 60%),linear-gradient(180deg,#f4f4fa 0%,#e6e6f1 55%,#d6d6e8 100%);
+  border-color:rgba(85,87,127,.2);box-shadow:0 40px 100px rgba(40,40,90,.28),inset 0 1px 0 #fff}
+html[data-theme=light] .hm h3{background:linear-gradient(180deg,#1b1b2b 30%,#55577f);-webkit-background-clip:text;background-clip:text}
+html[data-theme=light] .hm .fld input::placeholder,html[data-theme=light] .hm .fld textarea::placeholder{color:#8a8aa3}
+html[data-theme=light] .hm .x:hover,html[data-theme=light] .hm .b.ghost:hover{background:#fff}
+html[data-theme=light] .opt span::before{border-color:#8a8bb0}
+html[data-theme=light] .fld .err{color:#c0392b}
+
+/* ===== Theme switch ===== */
+.tsw{position:relative;width:58px;height:30px;border-radius:99px;border:1px solid var(--line)!important;padding:0!important;cursor:pointer;overflow:hidden;
+  background:linear-gradient(180deg,#0b0b22,#24255a)!important;transition:background .5s,border-color .3s;flex:none}
+.tsw .star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;transition:transform .5s,opacity .4s}
+.tsw .star:nth-child(1){left:10px;top:8px}.tsw .star:nth-child(2){left:18px;top:18px;width:1.5px;height:1.5px}.tsw .star:nth-child(3){left:7px;top:20px;width:1.5px;height:1.5px}
+.tsw .cloud{position:absolute;right:6px;bottom:5px;width:18px;height:7px;border-radius:9px;background:#fff;opacity:0;transform:translateY(10px);transition:.5s}
+.tsw .cloud::before{content:"";position:absolute;left:4px;top:-4px;width:9px;height:9px;border-radius:50%;background:#fff}
+.tsw .knob{position:absolute;top:3px;left:31px;width:22px;height:22px;border-radius:50%;background:#e4e4ee;
+  box-shadow:inset -5px -3px 0 #b9b9d0,0 0 12px rgba(228,228,238,.55);transition:left .55s cubic-bezier(.6,-.3,.3,1.4),background .5s,box-shadow .5s}
+.tsw .knob::before,.tsw .knob::after{content:"";position:absolute;border-radius:50%;background:#c9c9dc;transition:opacity .3s}
+.tsw .knob::before{width:5px;height:5px;left:5px;top:5px}.tsw .knob::after{width:3px;height:3px;left:11px;top:13px}
+html[data-theme=light] .tsw{background:linear-gradient(180deg,#7cc4ff,#cfe9ff)!important}
+html[data-theme=light] .tsw .knob{left:3px;background:#ffd23f;box-shadow:0 0 0 3px rgba(255,210,63,.35),0 0 18px #ffbf00}
+html[data-theme=light] .tsw .knob::before,html[data-theme=light] .tsw .knob::after{opacity:0}
+html[data-theme=light] .tsw .star{opacity:0;transform:translateY(-10px)}
+html[data-theme=light] .tsw .cloud{opacity:.95;transform:none}
+.tsw:hover .knob{transform:scale(1.08)}
+.tsw:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* ===== Flashlight transition ===== */
+.flash{position:fixed;inset:0;z-index:1000;pointer-events:none}
+.flash .core{position:absolute;inset:0}
+.flash .streak{position:absolute;left:-10%;right:-10%;height:6px;border-radius:50%;filter:blur(2px);
+  background:linear-gradient(90deg,transparent,rgba(190,220,255,.9) 35%,#fff 50%,rgba(255,200,240,.9) 65%,transparent)}
+.flash .halo{position:absolute;width:30px;height:30px;border-radius:50%;border:2px solid rgba(180,200,255,.8);transform:translate(-50%,-50%)}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -343,6 +400,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <a href="#widgets" class="hide">Desk</a>
   <a href="#services" class="hide">Services</a>
   <a href="#contact">Contact</a>
+  <button class="tsw" id="themeSw" role="switch" aria-checked="false" aria-label="Light mode"><span class="star"></span><span class="star"></span><span class="star"></span><span class="cloud"></span><span class="knob"></span></button>
   <button class="hire" data-hire>Hire me</button>
   <button class="k" id="openK" aria-label="Open command menu"><kbd>Ctrl</kbd><kbd>K</kbd></button>
 </nav>
@@ -612,6 +670,7 @@ building something cool ▍</pre>
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let ACC = "167,139,250"; // accent as r,g,b for the canvas
+let DOT = "rgba(255,255,255,.09)"; // idle dot colour, swapped in light mode
 
 // Data
 const roles = ["animated websites.", "Discord bots.", "Minecraft systems.", "automation.", "custom apps."];
@@ -690,7 +749,7 @@ function frame(t){
     const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx,dy), push = Math.max(0, 1 - d/160);
     const wave = Math.sin(t/1400 + p.x/120 + p.y/160) * 2;
     const x = p.x + (d ? dx/d : 0) * push * 18, y = p.y + wave + (d ? dy/d : 0) * push * 18;
-    cx.fillStyle = push > 0 ? `rgba(${ACC},${.25 + push*.75})` : "rgba(255,255,255,.09)";
+    cx.fillStyle = push > 0 ? `rgba(${ACC},${.25 + push*.75})` : DOT;
     cx.fillRect(x, y, 1.6 + push*1.6, 1.6 + push*1.6);
   }
   if (!reduce) requestAnimationFrame(frame);
@@ -898,6 +957,62 @@ heart.addEventListener("click", e => {
   }
 });
 
+
+// ===== Theme switch with flashlight transition =====
+const root = document.documentElement, sw = $("#themeSw"), metaTheme = document.querySelector('meta[name="theme-color"]');
+function applyTheme(t){
+  t === "light" ? root.setAttribute("data-theme", "light") : root.removeAttribute("data-theme");
+  DOT = t === "light" ? "rgba(20,19,28,.13)" : "rgba(255,255,255,.09)";
+  sw.setAttribute("aria-checked", t === "light"); sw.setAttribute("aria-label", t === "light" ? "Dark mode" : "Light mode");
+  metaTheme.content = t === "light" ? "#f3f2f8" : "#07070a";
+  try { localStorage.setItem("theme", t); } catch {}
+}
+let theme = "dark"; try { theme = localStorage.getItem("theme") === "light" ? "light" : "dark"; } catch {}
+applyTheme(theme);
+
+let flashing = false;
+sw.addEventListener("click", () => {
+  if (flashing) return;
+  const next = theme === "dark" ? "light" : "dark";
+  if (reduce) { theme = next; applyTheme(next); return; }
+  flashing = true;
+  const r = sw.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+  const R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) * 1.15;
+  const toLight = next === "light";
+  const fx = document.createElement("div"); fx.className = "flash";
+  fx.innerHTML = `<div class="core"></div><div class="streak"></div><div class="halo"></div><div class="halo"></div>`;
+  const core = fx.querySelector(".core"), streak = fx.querySelector(".streak"), halos = fx.querySelectorAll(".halo");
+  core.style.background = toLight
+    ? `radial-gradient(circle at ${x}px ${y}px,#fff 0,#fff 35%,#f1eeff 60%,#e9e6ff 100%)`
+    : `radial-gradient(circle at ${x}px ${y}px,#000 0,#07070a 60%,#0b0b14 100%)`;
+  streak.style.top = (y - 3) + "px";
+  halos.forEach(h => { h.style.left = x + "px"; h.style.top = y + "px"; });
+  if (!toLight) { streak.style.background = "linear-gradient(90deg,transparent,rgba(167,139,250,.9) 40%,#fff 50%,rgba(94,234,212,.9) 60%,transparent)"; halos.forEach(h => h.style.borderColor = "rgba(167,139,250,.8)"); }
+  document.body.appendChild(fx);
+  const ease = "cubic-bezier(.7,0,.2,1)";
+
+  // 1) charge: a bright pinpoint + flare streak at the switch
+  streak.animate([{transform:"scaleX(0)",opacity:0},{transform:"scaleX(1)",opacity:1,offset:.6},{transform:"scaleX(1.4)",opacity:0}], {duration:700, easing:"ease-out", fill:"forwards"});
+  halos.forEach((h, i) => h.animate([{width:"10px",height:"10px",opacity:1},{width:`${R*1.6}px`,height:`${R*1.6}px`,opacity:0}], {duration:900, delay:120 + i*140, easing:"cubic-bezier(.2,.7,.3,1)", fill:"forwards"}));
+  // 2) burst: the light (or darkness) floods the whole screen from the switch
+  const burst = core.animate([
+    {clipPath:`circle(0px at ${x}px ${y}px)`, filter: toLight ? "brightness(3)" : "none"},
+    {clipPath:`circle(${R}px at ${x}px ${y}px)`, filter:"brightness(1)"}
+  ], {duration:620, delay:120, easing:ease, fill:"forwards"});
+  // a whole-page exposure blowout while the flash hits
+  if (toLight) document.querySelector("main").animate([{filter:"brightness(1)"},{filter:"brightness(2.4) saturate(.4)"},{filter:"brightness(1)"}], {duration:700, delay:80, easing:"ease-out"});
+  burst.onfinish = () => {
+    theme = next; applyTheme(next);
+    // 3) settle: the flood fades away, revealing the new mode
+    const out = core.animate(toLight
+      ? [{opacity:1},{opacity:1,offset:.25},{opacity:0}]
+      : [{opacity:1},{opacity:.85,offset:.15},{opacity:1,offset:.3},{opacity:0}], {duration:toLight ? 750 : 650, easing:"ease-out", fill:"forwards"});
+    out.onfinish = () => { fx.remove(); flashing = false; };
+  };
+});
+cmds.unshift(["Toggle light / dark mode", "theme"]);
+const _run2 = run; run = c => c && c[1] === "theme" ? (close(), sw.click()) : _run2(c);
+
 // ===== Extra UI =====
 // scroll progress + floating Hire me button
 const prog = $("#progress"), fab = $("#fab");
@@ -908,7 +1023,7 @@ addEventListener("scroll", () => {
 }, {passive:true});
 // cursor ring that grows over clickable things
 const ring = $("#ring");
-addEventListener("pointermove", e => { ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px"; });
+addEventListener("pointermove", e => { ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px"; ring.style.opacity = 1; });
 document.addEventListener("pointerover", e => ring.classList.toggle("hover", !!e.target.closest("a,button,summary,.opt,.card")));
 // magnetic buttons
 if (!reduce) document.querySelectorAll(".btn").forEach(b => {
