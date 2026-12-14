@@ -77,8 +77,21 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 /* about */
 .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
 .portrait{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:var(--bg2)}
-.portrait img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
-.portrait:hover img{transform:scale(1.04)}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.portrait:hover img.on{transform:scale(1.04)}
+.portrait img:not(.on){visibility:hidden}
+.portrait img.in{visibility:visible;z-index:1}
+.portrait .stage{position:absolute;inset:0;cursor:pointer}
+.portrait .tag{z-index:3}
+.pics{display:flex;align-items:center;gap:.45rem}
+.pics button{width:30px;height:30px;padding:0;border-radius:50%;overflow:hidden;cursor:pointer;border:2px solid transparent;background:#000;opacity:.55;transition:.25s}
+.portrait .pics button img{position:static;width:100%;height:100%;object-fit:cover;visibility:visible}
+.pics button:hover{opacity:.9;transform:translateY(-2px)}
+.pics button.on{opacity:1;border-color:var(--accent);box-shadow:0 0 12px var(--accent)}
+.pics button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.portrait .count{position:absolute;top:1rem;right:1rem;z-index:3;padding:.35rem .6rem;border-radius:99px;background:rgba(7,7,10,.6);backdrop-filter:blur(8px);border:1px solid #ffffff14;color:#ecebf2}
+.portrait .hint{position:absolute;top:1rem;left:1rem;z-index:3;padding:.35rem .6rem;border-radius:99px;background:rgba(7,7,10,.6);backdrop-filter:blur(8px);border:1px solid #ffffff14;color:#ecebf2;opacity:0;transition:opacity .3s}
+.portrait:hover .hint{opacity:1}
 .portrait .tag{position:absolute;left:1rem;bottom:1rem;right:1rem;display:flex;justify-content:space-between;padding:.7rem 1rem;border-radius:14px;background:rgba(7,7,10,.65);backdrop-filter:blur(10px);border:1px solid #ffffff14;font-size:.82rem}
 .about p.lead{font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.6;color:var(--dim);margin:1.5rem 0 2rem}
 .about p.lead b{color:var(--text);font-weight:500}
@@ -425,8 +438,20 @@ html[data-theme=light] .tsw .cloud{opacity:.95;transform:none}
 <section id="about">
   <div class="wrap about">
     <div class="portrait rv">
-      <img src="assets/freakk-profile.png" alt="Freakk's profile picture" loading="lazy">
-      <div class="tag"><span>Freakk</span><span class="mono" style="color:var(--hot)">● online</span></div>
+      <div class="stage" id="picStage" role="img" aria-label="Freakk's profile picture">
+        <img class="on" src="assets/freakk-profile.png" alt="Freakk's profile picture, 1 of 3" loading="lazy">
+        <img src="assets/freakk-2.webp" alt="Freakk's profile picture, 2 of 3" loading="lazy">
+        <img src="assets/freakk-3.webp" alt="Freakk's profile picture, 3 of 3" loading="lazy">
+      </div>
+      <span class="mono hint">tap to switch ↻</span>
+      <span class="mono count" id="picCount">01 / 03</span>
+      <div class="tag"><span>Freakk</span>
+        <div class="pics" id="picBtns" role="group" aria-label="Choose profile picture">
+          <button class="on" aria-label="Photo 1" aria-pressed="true"><img src="assets/freakk-profile.png" alt=""></button>
+          <button aria-label="Photo 2" aria-pressed="false"><img src="assets/freakk-2.webp" alt=""></button>
+          <button aria-label="Photo 3" aria-pressed="false"><img src="assets/freakk-3.webp" alt=""></button>
+        </div>
+        <span class="mono" style="color:var(--hot)">● online</span></div>
     </div>
     <div class="rv">
       <p class="mono label">About</p>
@@ -1012,6 +1037,36 @@ sw.addEventListener("click", () => {
 });
 cmds.unshift(["Toggle light / dark mode", "theme"]);
 const _run2 = run; run = c => c && c[1] === "theme" ? (close(), sw.click()) : _run2(c);
+
+
+// ===== Profile photo switcher =====
+(() => {
+  const imgs = [...document.querySelectorAll("#picStage img")], btns = [...document.querySelectorAll("#picBtns button")];
+  let cur = 0, busy = false;
+  function go(n, x = "50%", y = "50%"){
+    n = (n + imgs.length) % imgs.length;
+    if (n === cur || busy) return;
+    const from = imgs[cur], to = imgs[n];
+    btns.forEach((b, i) => { b.classList.toggle("on", i === n); b.setAttribute("aria-pressed", i === n); });
+    $("#picCount").textContent = `0${n+1} / 0${imgs.length}`;
+    const done = () => { from.classList.remove("on"); to.classList.remove("in"); to.classList.add("on"); to.style.clipPath = to.style.filter = ""; busy = false; };
+    cur = n;
+    if (reduce) return done();
+    busy = true; to.classList.add("in");
+    // circular reveal from where you tapped, with a quick glitch flash
+    to.animate([
+      {clipPath:`circle(0% at ${x} ${y})`, filter:"blur(8px) saturate(2) hue-rotate(60deg)", transform:"scale(1.12)"},
+      {clipPath:`circle(30% at ${x} ${y})`, filter:"blur(3px) saturate(1.5) hue-rotate(20deg)", offset:.35},
+      {clipPath:`circle(150% at ${x} ${y})`, filter:"none", transform:"scale(1)"}
+    ], {duration:700, easing:"cubic-bezier(.7,0,.2,1)"}).onfinish = done;
+    from.animate([{filter:"none"},{filter:"brightness(.4) blur(4px)"}], {duration:700, easing:"ease-in"});
+  }
+  btns.forEach((b, i) => b.addEventListener("click", () => go(i)));
+  $("#picStage").addEventListener("click", e => {
+    const r = e.currentTarget.getBoundingClientRect();
+    go(cur + 1, `${((e.clientX - r.left) / r.width * 100).toFixed(1)}%`, `${((e.clientY - r.top) / r.height * 100).toFixed(1)}%`);
+  });
+})();
 
 // ===== Extra UI =====
 // scroll progress + floating Hire me button
