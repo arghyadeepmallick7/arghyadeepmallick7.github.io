@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freakk — Developer, Programmer & Digital Creator</title>
+<meta name="description" content="Freakk builds animated websites, Discord bots, Minecraft systems, apps and creative designs.">
+<meta property="og:title" content="Freakk — Building digital experiences that evolve">
+<meta name="theme-color" content="#07070a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Space+Grotesk:wght@500;600;700&family=Space+Mono&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07070a; --bg2:#0e0e13; --line:#1d1d26; --text:#ecebf2; --dim:#8a8999;
+  --accent:#a78bfa; --accent2:#5eead4; --hot:#c8ff3d;
+  --display:"Unbounded",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+::selection{background:var(--accent);color:#000}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(1rem,4vw,2.5rem)}
+.mono{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+section{padding:clamp(5rem,10vw,8rem) 0;position:relative}
+.label{display:flex;align-items:center;gap:.6rem;margin-bottom:1.5rem}
+.label::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(2rem,5vw,3.6rem);line-height:1.02;letter-spacing:-.03em;max-width:16ch}
+h2 em{font-style:normal;color:var(--accent)}
+
+/* grain + background glow */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.cursor-glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;z-index:-1;transform:translate(-50%,-50%);
+  background:radial-gradient(circle,rgba(167,139,250,.14),transparent 65%);transition:opacity .3s}
+
+/* nav */
+.nav{position:fixed;top:1rem;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:.3rem;
+  padding:.4rem;border:1px solid var(--line);border-radius:99px;background:rgba(14,14,19,.6);backdrop-filter:blur(14px)}
+.nav a,.nav button{font:500 .85rem var(--body);color:var(--dim);padding:.5rem .9rem;border-radius:99px;background:none;border:0;cursor:pointer;transition:.2s}
+.nav a:hover{color:var(--text);background:#ffffff0d}
+.nav .brand{font-family:var(--display);color:var(--text);font-weight:600}
+.nav .brand b{color:var(--accent)}
+.nav .k{display:flex;align-items:center;gap:.4rem;border:1px solid var(--line)}
+.nav .k kbd{font:.7rem var(--mono);padding:.1rem .35rem;border-radius:4px;background:#ffffff12}
+
+/* hero */
+#hero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:3rem}
+.status{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .9rem;border:1px solid var(--line);border-radius:99px;background:#ffffff06;font-size:.82rem;color:var(--dim);margin-bottom:2rem}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--hot);box-shadow:0 0 10px var(--hot);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.mega{font-family:var(--display);font-weight:800;font-size:clamp(4.5rem,19vw,17rem);line-height:.82;letter-spacing:-.06em;
+  background:linear-gradient(180deg,#fff 20%,#6b6880 110%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
+.mega span{display:inline-block}
+.hero-row{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:end;margin-top:2rem;border-top:1px solid var(--line);padding-top:1.6rem}
+.hero-row p{font-size:clamp(1.05rem,1.6vw,1.35rem);line-height:1.5;color:var(--dim);max-width:34ch}
+.hero-row p b{color:var(--text);font-weight:500}
+.typed{color:var(--accent);font-family:var(--mono);font-size:.95em}
+.typed::after{content:"_";animation:pulse 1s steps(1) infinite}
+.cta{display:flex;gap:.7rem;justify-content:flex-end;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.85rem 1.4rem;border-radius:99px;font-weight:500;font-size:.92rem;border:1px solid var(--line);transition:transform .2s,background .2s,border-color .2s}
+.btn:hover{border-color:#ffffff40}
+.btn.solid{background:var(--text);color:#000;border-color:var(--text)}
+.btn.solid:hover{background:var(--accent);border-color:var(--accent)}
+.btn .arr{transition:transform .25s}
+.btn:hover .arr{transform:translateX(4px) rotate(-45deg)}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:1.1rem 0;background:var(--bg2)}
+.marquee .track{display:flex;gap:3rem;width:max-content;animation:scroll 35s linear infinite}
+.marquee span{font-family:var(--display);font-size:1.4rem;font-weight:400;color:var(--dim);white-space:nowrap;display:flex;align-items:center;gap:3rem}
+.marquee span::after{content:"✦";color:var(--accent);font-size:.9rem}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* about */
+.about{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.portrait{position:relative;border-radius:28px;overflow:hidden;border:1px solid var(--line);aspect-ratio:1;background:var(--bg2)}
+.portrait img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.portrait:hover img{transform:scale(1.04)}
+.portrait .tag{position:absolute;left:1rem;bottom:1rem;right:1rem;display:flex;justify-content:space-between;padding:.7rem 1rem;border-radius:14px;background:rgba(7,7,10,.65);backdrop-filter:blur(10px);border:1px solid #ffffff14;font-size:.82rem}
+.about p.lead{font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.6;color:var(--dim);margin:1.5rem 0 2rem}
+.about p.lead b{color:var(--text);font-weight:500}
+.terminal{border:1px solid var(--line);border-radius:16px;background:var(--bg2);font-family:var(--mono);font-size:.82rem;overflow:hidden}
+.terminal .bar{display:flex;gap:6px;padding:.7rem 1rem;border-bottom:1px solid var(--line)}
+.terminal .bar i{width:10px;height:10px;border-radius:50%;background:#2a2a35}
+.terminal pre{padding:1rem 1.2rem;line-height:1.8;color:var(--dim);white-space:pre-wrap}
+.terminal .c{color:var(--accent2)} .terminal .v{color:var(--hot)}
+
+/* bento projects */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(210px,auto);gap:1rem;margin-top:3rem}
+.card{position:relative;grid-column:span 2;border:1px solid var(--line);border-radius:24px;background:var(--bg2);padding:1.6rem;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s;isolation:isolate}
+.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.18),transparent 60%)}
+.card:hover{border-color:#ffffff26}
+.card:hover::before{opacity:1}
+.card.big{grid-column:span 4;grid-row:span 2}
+.card.wide{grid-column:span 3}
+.card h3{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.8rem);letter-spacing:-.02em;margin:.5rem 0}
+.card p{color:var(--dim);line-height:1.55;font-size:.95rem;max-width:44ch}
+.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.card .ico{width:64px;height:64px;border-radius:16px;object-fit:cover;border:1px solid var(--line)}
+.card.big .ico{width:110px;height:110px;border-radius:26px}
+.card .glyph{font-size:2rem;line-height:1}
+.chip{display:inline-block;padding:.3rem .65rem;border-radius:99px;border:1px solid var(--line);font:500 .7rem var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
+.card .go{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.2rem;color:var(--accent);font-weight:500;font-size:.9rem}
+.card .orb{position:absolute;right:-80px;bottom:-80px;width:320px;height:320px;border-radius:50%;z-index:-1;
+  background:conic-gradient(from 0deg,var(--accent),var(--accent2),#f472b6,var(--accent));filter:blur(60px);opacity:.25;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* services */
+.services{margin-top:3rem;border-top:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:4rem 1fr 1.2fr 2rem;align-items:center;gap:1rem;padding:1.6rem 0;border-bottom:1px solid var(--line);transition:padding .3s,color .3s;cursor:default}
+.svc h4{font-family:var(--display);font-weight:400;font-size:clamp(1.2rem,2.6vw,2rem);letter-spacing:-.02em}
+.svc p{color:var(--dim)}
+.svc .n{font-family:var(--mono);color:var(--dim);font-size:.8rem}
+.svc .a{opacity:0;transition:.3s;color:var(--accent)}
+.svc:hover{padding-left:1rem}
+.svc:hover h4{color:var(--accent)}
+.svc:hover .a{opacity:1}
+
+/* skills */
+.skills{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.5rem}
+.skills span{padding:.6rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--bg2);font-size:.9rem;transition:.2s}
+.skills span:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-3px)}
+
+/* contact */
+#contact .box{border:1px solid var(--line);border-radius:32px;padding:clamp(2rem,6vw,5rem);background:
+  radial-gradient(600px circle at 85% 0%,rgba(167,139,250,.22),transparent 60%),radial-gradient(500px circle at 0% 100%,rgba(94,234,212,.12),transparent 60%),var(--bg2);overflow:hidden}
+#contact h2{font-size:clamp(2.6rem,8vw,6.5rem);max-width:none}
+#contact p{color:var(--dim);font-size:1.1rem;line-height:1.6;max-width:52ch;margin:1.5rem 0 2.2rem}
+.mail{font-family:var(--display);font-size:clamp(1rem,2.8vw,1.9rem);border-bottom:1px solid var(--line);padding-bottom:.3rem;transition:.2s;word-break:break-all}
+.mail:hover{color:var(--accent);border-color:var(--accent)}
+.socials{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:3rem}
+.socials a{border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;background:#ffffff04;transition:.2s}
+.socials a:hover{border-color:var(--accent);transform:translateY(-3px)}
+.socials b{display:block;font-weight:500;margin-top:.3rem;font-size:.95rem}
+
+footer{padding:2.5rem 0 3rem;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+
+/* command palette */
+#cmdk{position:fixed;inset:0;z-index:200;display:none;place-items:start center;padding-top:14vh;background:rgba(0,0,0,.55);backdrop-filter:blur(6px)}
+#cmdk.open{display:grid}
+#cmdk .panel{width:min(560px,92vw);border:1px solid var(--line);border-radius:18px;background:#0f0f15;overflow:hidden;box-shadow:0 30px 80px #000a}
+#cmdk input{width:100%;padding:1.1rem 1.3rem;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);font:1rem var(--body);outline:none}
+#cmdk ul{list-style:none;max-height:340px;overflow:auto;padding:.4rem}
+#cmdk li{display:flex;justify-content:space-between;padding:.75rem .9rem;border-radius:10px;cursor:pointer;color:var(--dim)}
+#cmdk li.on{background:#ffffff0d;color:var(--text)}
+
+/* ===== Hire me modal ===== */
+#hire{position:fixed;inset:0;z-index:300;display:none;place-items:center;padding:1rem;background:rgba(5,5,8,.6);backdrop-filter:blur(14px)}
+#hire.open{display:grid;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.hm{--ink:#1a1818;--paper:#eeebe6;--field:#e5e1dc;--edge:#d6d1cb;--muted:#6f6a66;--focus:#d9814a;
+  position:relative;width:min(520px,100%);max-height:calc(100svh - 2rem);overflow:auto;background:var(--paper);color:var(--ink);
+  border-radius:32px;padding:clamp(1.5rem,5vw,2.2rem);box-shadow:0 40px 120px #000c;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{transform:translateY(24px) scale(.97);opacity:0}}
+.hm .x{position:absolute;top:1.2rem;right:1.2rem;width:40px;height:40px;border-radius:50%;border:0;background:#dcd8d2;color:var(--ink);font-size:1.1rem;cursor:pointer;transition:.2s}
+.hm .x:hover{background:#cfcac3;transform:rotate(90deg)}
+.hm .eyebrow{font-size:.85rem;color:#4a4542;display:flex;align-items:center;gap:.6rem}
+.hm .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--ink)}
+.hm h3{font-family:"Space Grotesk",var(--body);font-weight:700;font-size:clamp(1.7rem,5vw,2.1rem);line-height:1.08;letter-spacing:-.02em;margin:.8rem 0 .6rem;max-width:14ch}
+.hm .sub{color:var(--muted);font-size:.92rem}
+.hm .prog{display:flex;align-items:center;gap:1rem;margin:1.4rem 0 1.6rem;font:.85rem "Space Mono",var(--mono);color:#4a4542}
+.hm .bar{flex:1;height:2px;background:var(--edge);position:relative;overflow:hidden}
+.hm .bar i{position:absolute;inset:0 auto 0 0;background:var(--ink);transition:width .4s cubic-bezier(.2,.7,.2,1)}
+.hm h4{font-family:"Space Grotesk",var(--body);font-weight:600;font-size:1.15rem;margin-bottom:1rem}
+.hm .step{display:none}
+.hm .step.on{display:block;animation:slide .35s}
+@keyframes slide{from{opacity:0;transform:translateX(16px)}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:flex;align-items:center;gap:.55rem;padding:.85rem 1rem;border:1px solid var(--edge);border-radius:14px;background:var(--field);font-size:.92rem;cursor:pointer;transition:.15s;height:100%}
+.opt span::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid #9a948f;border-radius:4px;transition:.15s}
+.opt input[type=radio]+span::before{border-radius:50%}
+.opt span:hover{border-color:#a8a29c}
+.opt input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.opt input:checked+span::before{background:var(--focus);border-color:var(--focus)}
+.opt input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
+.fld{margin-bottom:1rem}
+.fld label{display:block;font:.72rem "Space Mono",var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#4a4542;margin-bottom:.45rem}
+.fld label small{text-transform:none;letter-spacing:0;color:#8c8681}
+.fld input,.fld textarea{width:100%;padding:.95rem 1rem;border:1px solid var(--edge);border-radius:12px;background:var(--field);color:var(--ink);font:.95rem var(--body);outline:none;transition:.15s}
+.fld textarea{min-height:96px;resize:vertical}
+.fld input::placeholder,.fld textarea::placeholder{color:#9a948f}
+.fld input:focus,.fld textarea:focus{border-color:var(--focus);box-shadow:0 0 0 3px #d9814a33}
+.fld .err{display:none;color:#b4442b;font-size:.8rem;margin-top:.35rem}
+.fld.bad input,.fld.bad textarea{border-color:#b4442b}
+.fld.bad .err{display:block}
+.hm .actions{display:flex;justify-content:flex-end;gap:.6rem;margin-top:1.6rem}
+.hm .b{display:inline-flex;align-items:center;gap:.8rem;padding:.55rem .6rem .55rem 1.4rem;border-radius:99px;font:500 .95rem var(--body);cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:var(--paper);transition:.2s}
+.hm .b .c{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--paper);color:var(--ink);transition:transform .25s}
+.hm .b:hover .c{transform:rotate(-45deg)}
+.hm .b:disabled{opacity:.35;cursor:not-allowed}
+.hm .b.ghost{background:none;color:var(--ink);border-color:#c9c3bc;padding:.85rem 1.3rem}
+.hm .b.ghost:hover{background:#e3dfd9}
+.hm .done{text-align:center;padding:1rem 0}
+.hm .done .tick{width:64px;height:64px;margin:0 auto 1rem;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:1.6rem;animation:pop .5s}
+.hm .done p{color:var(--muted);line-height:1.55;margin:.4rem auto 1.4rem;max-width:34ch}
+
+/* ===== extra UI ===== */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.ring{position:fixed;width:34px;height:34px;border:1px solid #ffffff55;border-radius:50%;pointer-events:none;z-index:250;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,border-color .25s;mix-blend-mode:difference}
+.ring.hover{width:64px;height:64px;background:#fff;border-color:#fff}
+@media(hover:none){.ring{display:none}}
+.nav .hire{background:var(--text);color:#000;font-weight:600}
+.nav .hire:hover{background:var(--accent);color:#000}
+.fab{position:fixed;right:1.2rem;bottom:1.2rem;z-index:55;display:inline-flex;align-items:center;gap:.6rem;padding:.8rem 1.2rem;border-radius:99px;border:0;cursor:pointer;
+  background:var(--accent);color:#000;font:600 .9rem var(--body);box-shadow:0 10px 40px #a78bfa55;transform:translateY(120px);transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
+.fab.show{transform:none}
+.fab i{width:8px;height:8px;border-radius:50%;background:#000;animation:pulse 1.6s infinite}
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:3rem;counter-reset:p}
+.pstep{border:1px solid var(--line);border-radius:22px;padding:1.6rem;background:var(--bg2);position:relative;overflow:hidden;transition:.3s}
+.pstep::after{counter-increment:p;content:"0" counter(p);position:absolute;right:1rem;bottom:-1.2rem;font:800 5.5rem var(--display);color:#ffffff07;transition:.4s}
+.pstep:hover{border-color:var(--accent);transform:translateY(-6px)}
+.pstep:hover::after{color:#a78bfa26}
+.pstep h4{font-family:var(--display);font-weight:600;font-size:1.15rem;margin:1rem 0 .5rem}
+.pstep p{color:var(--dim);font-size:.92rem;line-height:1.55}
+.pstep .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#ffffff0a;border:1px solid var(--line);font-size:1.1rem}
+.faq{margin-top:2.5rem;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1.4rem 0;cursor:pointer;font-family:var(--display);font-size:clamp(1rem,2vw,1.3rem)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--accent);font-size:1.4rem;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--dim);line-height:1.6;padding:0 0 1.4rem;max-width:62ch}
+.toast{position:fixed;left:50%;bottom:1.5rem;z-index:400;transform:translate(-50%,150%);padding:.8rem 1.2rem;border-radius:12px;background:var(--text);color:#000;font-weight:500;font-size:.9rem;transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
+.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.process{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero-row,.about{grid-template-columns:1fr}
+  .cta{justify-content:flex-start}
+  .bento{grid-template-columns:1fr 1fr}
+  .card,.card.wide{grid-column:span 2}.card.big{grid-column:span 2;grid-row:auto}
+  .svc{grid-template-columns:2.5rem 1fr}.svc p,.svc .a{display:none}
+  .socials{grid-template-columns:1fr 1fr}
+  .nav .hide{display:none}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="ring" id="ring" aria-hidden="true"></div>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="cursor-glow" id="glow" aria-hidden="true"></div>
+
+<nav class="nav" aria-label="Main">
+  <a href="#hero" class="brand">Freakk<b>.</b></a>
+  <a href="#about" class="hide">About</a>
+  <a href="#work">Work</a>
+  <a href="#services" class="hide">Services</a>
+  <a href="#contact">Contact</a>
+  <button class="hire" data-hire>Hire me</button>
+  <button class="k" id="openK" aria-label="Open command menu"><kbd>Ctrl</kbd><kbd>K</kbd></button>
+</nav>
+
+<main>
+<section id="hero">
+  <div class="wrap">
+    <div class="status rv"><i></i> Available for freelance · <span id="clock">--:--</span> IST</div>
+    <h1 class="mega rv" aria-label="Freakk"><span data-scramble>FREAKK</span></h1>
+    <div class="hero-row rv">
+      <p>I'm <b>Arghyadeep</b> — developer, programmer &amp; digital creator. I build <span class="typed" id="typed"></span></p>
+      <div class="cta">
+        <button class="btn solid" data-hire>Hire me <span class="arr">→</span></button>
+        <a class="btn" href="#work">View work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="portrait rv">
+      <img src="assets/freakk-profile.png" alt="Freakk's profile picture" loading="lazy">
+      <div class="tag"><span>Freakk</span><span class="mono" style="color:var(--hot)">● online</span></div>
+    </div>
+    <div class="rv">
+      <p class="mono label">About</p>
+      <h2>Code, design &amp; <em>chaos</em> — shipped.</h2>
+      <p class="lead">My journey started with <b>modding Minecraft servers</b> and designing thumbnails. It grew into <b>full websites, Discord bots, automation systems</b> and custom apps. Today I build complete digital experiences — from code to design.</p>
+      <div class="terminal">
+        <div class="bar"><i></i><i></i><i></i></div>
+<pre><span class="c">$</span> whoami
+freakk <span class="c">// arghyadeep mallick</span>
+<span class="c">$</span> cat stack.txt
+<span class="v">js ts react node python java three.js discord.js</span>
+<span class="c">$</span> status --now
+building something cool ▍</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <p class="mono label rv">Selected work</p>
+    <h2 class="rv">Things I've <em>built</em>.</h2>
+    <div class="bento">
+      <article class="card big rv">
+        <div class="orb"></div>
+        <div class="top"><img class="ico" src="assets/freakk-os-icon.jpg" alt="Freakk OS icon" loading="lazy"><span class="chip">Discord bot</span></div>
+        <div>
+          <h3>Freakk OS</h3>
+          <p>Custom Discord bot with automation, server management and moderation systems — built for real communities.</p>
+          <a class="go" href="https://discord.com/oauth2/authorize?client_id=1547164120409968640&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noreferrer">Invite to Discord →</a>
+        </div>
+      </article>
+      <article class="card rv">
+        <div class="top"><img class="ico" src="assets/tts_bot.webp" alt="TTS Bot icon" loading="lazy"><span class="chip">Discord bot</span></div>
+        <div><h3>TTS Bot</h3><p>Turns chat messages into natural voice inside Discord voice channels.</p></div>
+      </article>
+      <article class="card rv">
+        <div class="top"><span class="glyph">◐</span><span class="chip">Web</span></div>
+        <div><h3>Websites</h3><p>Animated 2D &amp; 3D sites with smooth motion and premium interfaces.</p></div>
+      </article>
+      <article class="card wide rv">
+        <div class="top"><span class="glyph">⛏</span><span class="chip">Gaming</span></div>
+        <div><h3>Minecraft Systems</h3><p>Server development, plugins, custom systems and Minecraft client applications.</p></div>
+      </article>
+      <article class="card wide rv">
+        <div class="top"><span class="glyph">⚗</span><span class="chip">Lab</span></div>
+        <div><h3>Experiments</h3><p>Tools, automations and side projects pushing new ideas forward.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <p class="mono label rv">Services</p>
+    <h2 class="rv">What I can <em>make</em> for you.</h2>
+    <div class="services" id="svcList"></div>
+    <div class="skills rv" id="skills"></div>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <p class="mono label rv">Process</p>
+    <h2 class="rv">From idea to <em>launch</em>.</h2>
+    <div class="process">
+      <div class="pstep rv"><div class="dot">◎</div><h4>Discover</h4><p>You tell me the goal. I ask the right questions and lock the scope.</p></div>
+      <div class="pstep rv"><div class="dot">✎</div><h4>Design</h4><p>Layout, motion and feel — you see it before a line of final code.</p></div>
+      <div class="pstep rv"><div class="dot">⌘</div><h4>Build</h4><p>Clean, fast code with regular previews so nothing is a surprise.</p></div>
+      <div class="pstep rv"><div class="dot">↗</div><h4>Launch</h4><p>Deploy, test on real devices, hand over — and support after.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="mono label rv">FAQ</p>
+    <h2 class="rv">Good <em>questions</em>.</h2>
+    <div class="faq rv">
+      <details><summary>How long does a project take?</summary><p>A simple website or bot can take about a week; bigger apps and custom systems take longer. You get a clear timeline before we start.</p></details>
+      <details><summary>How much does it cost?</summary><p>It depends on what you need. Use the Hire me form — pick your budget range and I'll tell you what fits.</p></details>
+      <details><summary>Do you work with clients outside India?</summary><p>Yes. I work remotely and can talk on Discord, email or a call.</p></details>
+      <details><summary>Can you fix or improve something that already exists?</summary><p>Yes — websites, Discord bots and Minecraft servers. Share what you have and what's wrong.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="box rv">
+      <p class="mono label">Contact</p>
+      <h2>Got an idea?<br><em>Let's build it.</em></h2>
+      <p>I take on freelance projects in websites, Discord bots, server setup, automation and custom apps. Tell me what you need — I'll reply fast.</p>
+      <div class="cta" style="justify-content:flex-start;margin-bottom:2rem"><button class="btn solid" data-hire>Start a project <span class="arr">→</span></button></div>
+      <a class="mail" href="mailto:arghyadeepmallick7@gmail.com">arghyadeepmallick7@gmail.com ↗</a>
+      <div class="socials">
+        <a href="https://github.com/arghyadeepmallick7" target="_blank" rel="noreferrer"><span class="mono">GitHub</span><b>arghyadeepmallick7</b></a>
+        <a href="https://instagram.com/freakking.arghya" target="_blank" rel="noreferrer"><span class="mono">Instagram</span><b>@freakking.arghya</b></a>
+        <a href="https://youtube.com/@freakk-x" target="_blank" rel="noreferrer"><span class="mono">YouTube</span><b>@freakk-x</b></a>
+        <a href="https://discord.com/users/freakk.x" target="_blank" rel="noreferrer"><span class="mono">Discord</span><b>freakk.x</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="yr"></span> Freakk — designed &amp; built by Arghyadeep</span>
+    <a href="#hero">Back to top ↑</a>
+  </div>
+</footer>
+
+<button class="fab" id="fab" data-hire><i></i> Hire me</button>
+<div class="toast" id="toast" role="status"></div>
+
+<div id="hire" role="dialog" aria-modal="true" aria-labelledby="hmTitle">
+  <form class="hm" id="hmForm" novalidate>
+    <button type="button" class="x" data-close aria-label="Close">✕</button>
+    <div id="hmMain">
+      <p class="eyebrow">Hire me</p>
+      <h3 id="hmTitle">Tell me about your project.</h3>
+      <p class="sub">Five short questions. I will reply to you by email.</p>
+      <div class="prog"><span id="hmCount">1 of 5</span><span class="bar"><i id="hmBar"></i></span></div>
+
+      <div class="step" data-step="1"><h4>What do you need?</h4><div class="opts" data-name="services" data-type="checkbox"></div></div>
+      <div class="step" data-step="2"><h4>What's your budget?</h4><div class="opts" data-name="budget" data-type="radio"></div></div>
+      <div class="step" data-step="3"><h4>When do you need it?</h4><div class="opts" data-name="timeline" data-type="radio"></div></div>
+      <div class="step" data-step="4"><h4>Where are you at right now?</h4><div class="opts" data-name="stage" data-type="radio"></div></div>
+      <div class="step" data-step="5">
+        <h4>Last step: how do I reach you?</h4>
+        <div class="fld"><label for="fName">Name</label><input id="fName" name="name" placeholder="Your name" autocomplete="name"><div class="err">Please enter your name.</div></div>
+        <div class="fld"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email"><div class="err">Please enter a valid email.</div></div>
+        <div class="fld"><label for="fPhone">Phone <small>(optional)</small></label><input id="fPhone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"></div>
+        <div class="fld"><label for="fSite">Company or website <small>(optional)</small></label><input id="fSite" name="site" placeholder="yourproject.com"></div>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <div class="fld"><label for="fAbout">About the project</label><textarea id="fAbout" name="about" placeholder="What are you building, and what should it achieve? Links help."></textarea><div class="err">Tell me a little about it.</div></div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="b ghost" id="hmBack">Back</button>
+        <button type="submit" class="b" id="hmNext"><span id="hmNextTxt">Next</span><span class="c">↗</span></button>
+      </div>
+    </div>
+    <div class="done" id="hmDone" hidden>
+      <div class="tick">✓</div>
+      <h3 style="margin:0 auto .4rem" id="hmDoneTitle">Enquiry sent!</h3>
+      <p id="hmDoneText">I'll reply soon.</p>
+      <button type="button" class="b" data-close style="margin:0 auto"><span>Close</span><span class="c">✕</span></button>
+    </div>
+  </form>
+</div>
+
+<div id="cmdk" role="dialog" aria-modal="true" aria-label="Command menu">
+  <div class="panel">
+    <input id="cmdIn" placeholder="Type a command or search…" aria-label="Search commands">
+    <ul id="cmdList"></ul>
+  </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// Data
+const roles = ["animated websites.", "Discord bots.", "Minecraft systems.", "automation.", "custom apps."];
+const services = [
+  ["Website Development", "2D/3D animated sites and web apps."],
+  ["Discord Bot Development", "Custom bots, commands and automation."],
+  ["Server Setup", "Professional Discord & Minecraft servers."],
+  ["Automation Systems", "Workflows that run themselves."],
+  ["Custom Applications", "Tools and clients built to spec."],
+  ["Creative Design", "Thumbnails, graphics and photo editing."]
+];
+const skills = ["JavaScript","TypeScript","React","Node.js","Python","Java","Discord.js","Spigot / Paper","Three.js","HTML / CSS","Photoshop","Automation"];
+
+$("#svcList").innerHTML = services.map(([t,d],i) =>
+  `<div class="svc rv"><span class="n">0${i+1}</span><h4>${t}</h4><p>${d}</p><span class="a">↗</span></div>`).join("");
+$("#skills").innerHTML = skills.map(s => `<span>${s}</span>`).join("");
+const mq = ["Websites","Discord Bots","Minecraft","Automation","Three.js","Apps","Design"];
+$("#marquee").innerHTML = [...mq, ...mq].map(t => `<span>${t}</span>`).join("");
+$("#yr").textContent = new Date().getFullYear();
+
+// IST clock
+const tick = () => $("#clock").textContent = new Date().toLocaleTimeString("en-IN",{timeZone:"Asia/Kolkata",hour:"2-digit",minute:"2-digit"});
+tick(); setInterval(tick, 20000);
+
+// Typewriter
+(async function type(i = 0){
+  const el = $("#typed"), w = roles[i % roles.length], wait = ms => new Promise(r => setTimeout(r, ms));
+  if (reduce) { el.textContent = roles.join(" · "); return; }
+  for (let k = 0; k <= w.length; k++) { el.textContent = w.slice(0,k); await wait(55); }
+  await wait(1600);
+  for (let k = w.length; k >= 0; k--) { el.textContent = w.slice(0,k); await wait(25); }
+  type(i + 1);
+})();
+
+// Scramble effect on the big name
+function scramble(el){
+  const final = el.textContent, chars = "!<>-_\\/[]{}=+*^?#01";
+  let f = 0;
+  const id = setInterval(() => {
+    el.textContent = final.split("").map((c,i) => i < f/3 ? c : chars[Math.random()*chars.length|0]).join("");
+    if (++f > final.length*3) { clearInterval(id); el.textContent = final; }
+  }, 40);
+}
+const mega = $("[data-scramble]");
+if (!reduce) { scramble(mega); mega.parentElement.addEventListener("mouseenter", () => scramble(mega)); }
+
+// Reveal on scroll
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), {threshold:.12});
+document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+// Cursor glow + card spotlight + tilt
+const glow = $("#glow");
+addEventListener("pointermove", e => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
+document.querySelectorAll(".card").forEach(c => {
+  c.addEventListener("pointermove", e => {
+    const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px");
+    if (!reduce) c.style.transform = `perspective(900px) rotateX(${(y/r.height-.5)*-5}deg) rotateY(${(x/r.width-.5)*5}deg)`;
+  });
+  c.addEventListener("pointerleave", () => c.style.transform = "");
+});
+
+// Background: drifting dot grid that bends away from the cursor
+const cv = $("#field"), cx = cv.getContext("2d");
+let pts = [], mouse = {x:-999, y:-999};
+addEventListener("pointermove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+function setup(){
+  cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio;
+  cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+  pts = []; const gap = 34;
+  for (let y = gap/2; y < innerHeight; y += gap) for (let x = gap/2; x < innerWidth; x += gap) pts.push({x, y});
+}
+function frame(t){
+  cx.clearRect(0,0,innerWidth,innerHeight);
+  for (const p of pts) {
+    const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx,dy), push = Math.max(0, 1 - d/160);
+    const wave = Math.sin(t/1400 + p.x/120 + p.y/160) * 2;
+    const x = p.x + (d ? dx/d : 0) * push * 18, y = p.y + wave + (d ? dy/d : 0) * push * 18;
+    cx.fillStyle = push > 0 ? `rgba(167,139,250,${.25 + push*.75})` : "rgba(255,255,255,.09)";
+    cx.fillRect(x, y, 1.6 + push*1.6, 1.6 + push*1.6);
+  }
+  if (!reduce) requestAnimationFrame(frame);
+}
+addEventListener("resize", setup); setup(); requestAnimationFrame(frame);
+
+// Command palette (Ctrl/Cmd + K)
+const cmds = [
+  ["Go to About", "#about"], ["Go to Work", "#work"], ["Go to Services", "#services"], ["Go to Contact", "#contact"],
+  ["Email me", "mailto:arghyadeepmallick7@gmail.com"], ["Open GitHub", "https://github.com/arghyadeepmallick7"],
+  ["Open YouTube", "https://youtube.com/@freakk-x"], ["Open Instagram", "https://instagram.com/freakking.arghya"],
+  ["Invite Freakk OS", "https://discord.com/oauth2/authorize?client_id=1547164120409968640&permissions=8&integration_type=0&scope=bot+applications.commands"]
+];
+const K = $("#cmdk"), inp = $("#cmdIn"), list = $("#cmdList");
+let shown = cmds, sel = 0;
+function render(){
+  shown = cmds.filter(c => c[0].toLowerCase().includes(inp.value.toLowerCase()));
+  sel = Math.min(sel, Math.max(0, shown.length - 1));
+  list.innerHTML = shown.map((c,i) => `<li class="${i===sel?"on":""}" data-i="${i}"><span>${c[0]}</span><span class="mono">${c[1].startsWith("#") ? "jump" : "open"}</span></li>`).join("");
+}
+function run(c){ if (!c) return; close(); c[1].startsWith("#") ? document.querySelector(c[1]).scrollIntoView() : window.open(c[1], "_blank", "noopener"); }
+function open(){ K.classList.add("open"); inp.value = ""; sel = 0; render(); inp.focus(); }
+function close(){ K.classList.remove("open"); }
+addEventListener("keydown", e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); K.classList.contains("open") ? close() : open(); }
+  if (!K.classList.contains("open")) return;
+  if (e.key === "Escape") close();
+  if (e.key === "ArrowDown") { sel = (sel + 1) % shown.length; render(); e.preventDefault(); }
+  if (e.key === "ArrowUp") { sel = (sel - 1 + shown.length) % shown.length; render(); e.preventDefault(); }
+  if (e.key === "Enter") run(shown[sel]);
+});
+inp.addEventListener("input", () => { sel = 0; render(); });
+list.addEventListener("click", e => { const li = e.target.closest("li"); li && run(shown[li.dataset.i]); });
+K.addEventListener("click", e => e.target === K && close());
+$("#openK").addEventListener("click", open);
+cmds.unshift(["Hire me", "hire"]);
+
+// ===== Hire me: 5-step form =====
+const OPTIONS = {
+  services: ["Website", "Portfolio", "Discord bot", "Minecraft server / plugin", "Automation", "Custom app", "Design & thumbnails", "Something else"],
+  budget:   ["Under ₹5,000", "₹5,000 – ₹15,000", "₹15,000 – ₹50,000", "₹50,000+", "Not sure yet"],
+  timeline: ["ASAP (under 1 week)", "2 – 4 weeks", "1 – 2 months", "Flexible"],
+  stage:    ["Just an idea", "I have content / designs", "Improve something existing", "Need ongoing support"]
+};
+document.querySelectorAll("#hire .opts").forEach(box => {
+  const n = box.dataset.name, t = box.dataset.type;
+  box.innerHTML = OPTIONS[n].map(o => `<label class="opt"><input type="${t}" name="${n}" value="${o}"><span>${o}</span></label>`).join("");
+});
+const H = $("#hire"), F = $("#hmForm"), TOTAL = 5;
+let step = 1, lastFocus;
+const val = n => [...F.querySelectorAll(`[name="${n}"]:checked`)].map(i => i.value);
+const okEmail = v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+function stepValid(s){ return s===1 ? val("services").length>0 : s===2 ? val("budget").length>0 : s===3 ? val("timeline").length>0 : s===4 ? val("stage").length>0 : true; }
+function show(s){
+  step = s;
+  F.querySelectorAll(".step").forEach(el => el.classList.toggle("on", +el.dataset.step === s));
+  $("#hmCount").textContent = `${s} of ${TOTAL}`;
+  $("#hmBar").style.width = (s/TOTAL*100) + "%";
+  $("#hmBack").style.visibility = s === 1 ? "hidden" : "visible";
+  $("#hmNextTxt").textContent = s === TOTAL ? "Send enquiry" : "Next";
+  $("#hmNext").disabled = !stepValid(s);
+  const first = F.querySelector(`.step[data-step="${s}"] input, .step[data-step="${s}"] textarea`);
+  first && setTimeout(() => first.focus(), 50);
+}
+function openHire(){ lastFocus = document.activeElement; F.reset(); $("#hmMain").hidden = false; $("#hmDone").hidden = true;
+  F.querySelectorAll(".fld").forEach(f => f.classList.remove("bad")); H.classList.add("open"); document.body.style.overflow = "hidden"; show(1); }
+function closeHire(){ H.classList.remove("open"); document.body.style.overflow = ""; lastFocus && lastFocus.focus(); }
+document.addEventListener("click", e => { if (e.target.closest("[data-hire]")) { e.preventDefault(); openHire(); } });
+H.addEventListener("click", e => { if (e.target === H || e.target.closest("[data-close]")) closeHire(); });
+F.addEventListener("change", () => $("#hmNext").disabled = !stepValid(step));
+$("#hmBack").addEventListener("click", () => show(Math.max(1, step - 1)));
+addEventListener("keydown", e => { if (e.key === "Escape" && H.classList.contains("open")) closeHire(); });
+const INBOX = "arghyadeepmallick7@gmail.com";
+let sending = false;
+F.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (step < TOTAL) { if (stepValid(step)) show(step + 1); return; }
+  if (sending) return;
+  const f = id => $("#" + id), checks = [["fName", v => v.trim()], ["fEmail", okEmail], ["fAbout", v => v.trim()]];
+  let bad = null;
+  checks.forEach(([id, test]) => { const ok = test(f(id).value); f(id).closest(".fld").classList.toggle("bad", !ok); if (!ok && !bad) bad = f(id); });
+  if (bad) { bad.focus(); return; }
+  if (F.elements._honey.value) return; // bots fill the hidden field; humans never see it
+
+  const data = {
+    Name: f("fName").value.trim(), Email: f("fEmail").value.trim(),
+    Phone: f("fPhone").value.trim() || "-", "Company / website": f("fSite").value.trim() || "-",
+    Needs: val("services").join(", "), Budget: val("budget")[0], Timeline: val("timeline")[0], Stage: val("stage")[0],
+    "About the project": f("fAbout").value.trim()
+  };
+  const btn = $("#hmNext"), txt = $("#hmNextTxt");
+  sending = true; btn.disabled = true; txt.textContent = "Sending…";
+  try {
+    // FormSubmit forwards the enquiry to your inbox; no account needed (first one sends an activation email)
+    const res = await fetch(`https://formsubmit.co/ajax/${INBOX}`, {
+      method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      body: JSON.stringify({ ...data, _subject: `New project enquiry — ${data.Name}`, _replyto: data.Email, _template: "table", _captcha: "false" })
+    });
+    const out = await res.json().catch(() => ({}));
+    if (!res.ok || String(out.success) !== "true") throw new Error(out.message || res.status);
+    $("#hmDoneTitle").textContent = "Enquiry sent!";
+    $("#hmDoneText").innerHTML = `Thanks, ${data.Name.split(" ")[0].replace(/[<>&]/g, "")}. I'll reply to <b>${data.Email.replace(/[<>&]/g, "")}</b> soon.`;
+  } catch (err) {
+    // fallback: hand the same enquiry to the visitor's email app so nothing is lost
+    const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n");
+    location.href = `mailto:${INBOX}?subject=${encodeURIComponent("New project enquiry — " + data.Name)}&body=${encodeURIComponent(body)}`;
+    $("#hmDoneTitle").textContent = "Almost sent!";
+    $("#hmDoneText").innerHTML = "Couldn't send it directly, so your email app opened with everything filled in. Press <b>Send</b> there.";
+  } finally {
+    sending = false; txt.textContent = "Send enquiry"; btn.disabled = false;
+  }
+  $("#hmMain").hidden = true; $("#hmDone").hidden = false;
+});
+// command palette entry
+const _run = run; run = c => c && c[1] === "hire" ? (close(), openHire()) : _run(c);
+
+// ===== Extra UI =====
+// scroll progress + floating Hire me button
+const prog = $("#progress"), fab = $("#fab");
+addEventListener("scroll", () => {
+  const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - innerHeight);
+  prog.style.width = (p * 100) + "%";
+  fab.classList.toggle("show", h.scrollTop > innerHeight * .8 && $("#contact").getBoundingClientRect().top > innerHeight * .6);
+}, {passive:true});
+// cursor ring that grows over clickable things
+const ring = $("#ring");
+addEventListener("pointermove", e => { ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px"; });
+document.addEventListener("pointerover", e => ring.classList.toggle("hover", !!e.target.closest("a,button,summary,.opt,.card")));
+// magnetic buttons
+if (!reduce) document.querySelectorAll(".btn").forEach(b => {
+  b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect();
+    b.style.transform = `translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.3}px)`; });
+  b.addEventListener("pointerleave", () => b.style.transform = "");
+});
+// copy email on click with toast (still opens mail app)
+document.querySelector(".mail").addEventListener("click", () => {
+  navigator.clipboard?.writeText("arghyadeepmallick7@gmail.com").then(() => {
+    const t = $("#toast"); t.textContent = "Email copied to clipboard"; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200);
+  }).catch(() => {});
+});
+</script>
+</body>
+</html>
