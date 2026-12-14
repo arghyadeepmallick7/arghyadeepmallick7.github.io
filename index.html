@@ -231,6 +231,77 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .toast{position:fixed;left:50%;bottom:1.5rem;z-index:400;transform:translate(-50%,150%);padding:.8rem 1.2rem;border-radius:12px;background:var(--text);color:#000;font-weight:500;font-size:.9rem;transition:transform .4s cubic-bezier(.2,.9,.3,1.2)}
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:900px){.process{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr}}
+/* ===== Widgets ===== */
+.widgets{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto);gap:1rem;margin-top:3rem}
+.w{position:relative;border:1px solid var(--line);border-radius:24px;background:var(--bg2);padding:1.3rem;overflow:hidden;transition:border-color .3s,transform .3s}
+.w:hover{border-color:#ffffff26}
+.w .wt{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
+.w2{grid-column:span 2}.wtall{grid-row:span 2}
+.w3{grid-column:span 3}
+/* github */
+.gh-top{display:flex;align-items:center;gap:.9rem}
+.gh-top img{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:#ffffff08}
+.gh-top b{font-family:var(--display);font-weight:600;font-size:1.05rem}
+.gh-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0}
+.gh-stats div{border:1px solid var(--line);border-radius:14px;padding:.7rem;text-align:center}
+.gh-stats b{display:block;font-family:var(--display);font-size:1.4rem}
+.gh-repos a{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .2rem;border-top:1px solid var(--line);font-size:.9rem;color:var(--dim);transition:.2s}
+.gh-repos a:hover{color:var(--text);padding-left:.5rem}
+.gh-repos small{font-family:var(--mono);font-size:.7rem}
+/* terminal widget */
+.term{display:flex;flex-direction:column;font-family:var(--mono);font-size:.82rem;padding:0}
+.term .bar{display:flex;gap:6px;padding:.8rem 1rem;border-bottom:1px solid var(--line);align-items:center}
+.term .bar i{width:10px;height:10px;border-radius:50%;background:#2a2a35}
+.term .bar i:nth-child(1){background:#ff5f57}.term .bar i:nth-child(2){background:#febc2e}.term .bar i:nth-child(3){background:#28c840}
+.term .bar span{margin-left:auto}
+.term .out{flex:1;min-height:200px;max-height:300px;overflow:auto;padding:1rem;line-height:1.7;color:var(--dim);white-space:pre-wrap}
+.term .out .u{color:var(--accent2)}.term .out .h{color:var(--hot)}
+.term form{display:flex;gap:.5rem;padding:.7rem 1rem;border-top:1px solid var(--line)}
+.term form span{color:var(--accent2)}
+.term input{flex:1;background:none;border:0;outline:none;color:var(--text);font:inherit}
+/* clock */
+.clockw{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem}
+.face{position:relative;width:120px;height:120px;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle,#ffffff08,transparent 70%)}
+.face i{position:absolute;left:50%;bottom:50%;transform-origin:bottom center;border-radius:4px;background:var(--text)}
+.face .hh{width:3px;height:30px;margin-left:-1.5px}.face .mm{width:2px;height:44px;margin-left:-1px;opacity:.8}
+.face .ss{width:1px;height:50px;background:var(--accent)}
+.face::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:var(--accent)}
+.face b{position:absolute;width:2px;height:6px;left:50%;top:4px;margin-left:-1px;background:#ffffff40;transform-origin:50% 56px}
+.clockw .big{font-family:var(--display);font-size:1.5rem}
+/* accent picker */
+.swatches{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.4rem}
+.swatches button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer;background:var(--c);transition:transform .2s}
+.swatches button:hover{transform:scale(1.12)}
+.swatches button.on{border-color:var(--text);box-shadow:0 0 0 3px var(--bg2) inset}
+/* now */
+.now li{list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.now li:last-child{border:0}.now li span:first-child{color:var(--dim)}
+/* discord embed */
+.dc{background:#2b2d31;border-color:#3a3c42;font-family:"gg sans",var(--body)}
+.dc .msg{display:flex;gap:.8rem}
+.dc .msg img{width:40px;height:40px;border-radius:50%}
+.dc .name{font-weight:600;font-size:.95rem}.dc .name em{font-style:normal;font-size:.65rem;background:#5865f2;color:#fff;border-radius:4px;padding:.05rem .3rem;margin-left:.3rem;vertical-align:middle}
+.dc .cmd{color:#949ba4;font-size:.8rem;margin:.1rem 0 .5rem}
+.dc .embed{border-left:4px solid var(--accent);background:#232428;border-radius:4px;padding:.7rem .9rem;font-size:.85rem;color:#dbdee1;line-height:1.5}
+.dc .embed b{display:block;color:#fff;margin-bottom:.3rem}
+.dc .embed code{background:#1e1f22;padding:.05rem .3rem;border-radius:3px;font-size:.78rem}
+/* like */
+.likew{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;text-align:center}
+.heart{width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:#ffffff06;font-size:2rem;cursor:pointer;transition:transform .2s;color:var(--dim)}
+.heart:hover{transform:scale(1.08)}
+.heart.on{color:#ff4d6d;border-color:#ff4d6d66;background:#ff4d6d14;animation:beat .5s}
+@keyframes beat{30%{transform:scale(1.3)}60%{transform:scale(.92)}}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;animation:fly .7s ease-out forwards}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) scale(0);opacity:0}}
+/* stack orbit */
+.orbit{position:relative;height:170px;display:grid;place-items:center}
+.orbit .core{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;background:var(--accent);color:#000;font:800 1.2rem var(--display);z-index:1}
+.orbit .ringo{position:absolute;border:1px dashed #ffffff1c;border-radius:50%;animation:spin var(--t) linear infinite}
+.orbit .ringo span{position:absolute;top:50%;left:-14px;margin-top:-14px;height:28px;padding:0 .55rem;display:grid;place-items:center;border-radius:99px;background:#16161d;border:1px solid var(--line);font:.68rem var(--mono);white-space:nowrap;animation:spin var(--t) linear infinite reverse}
+.orbit .ringo span.r{left:auto;right:-14px}
+@media(max-width:900px){.widgets{grid-template-columns:1fr 1fr}.w2{grid-column:span 2}.w3{grid-column:auto}.wtall{grid-row:auto}}
+@media(max-width:560px){.widgets{grid-template-columns:1fr}.w2,.w3{grid-column:auto}}
+
 
 /* reveal */
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -258,6 +329,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   <a href="#hero" class="brand">Freakk<b>.</b></a>
   <a href="#about" class="hide">About</a>
   <a href="#work">Work</a>
+  <a href="#widgets" class="hide">Desk</a>
   <a href="#services" class="hide">Services</a>
   <a href="#contact">Contact</a>
   <button class="hire" data-hire>Hire me</button>
@@ -334,6 +406,85 @@ building something cool ▍</pre>
         <div class="top"><span class="glyph">⚗</span><span class="chip">Lab</span></div>
         <div><h3>Experiments</h3><p>Tools, automations and side projects pushing new ideas forward.</p></div>
       </article>
+    </div>
+  </div>
+</section>
+
+<section id="widgets">
+  <div class="wrap">
+    <p class="mono label rv">Live desk</p>
+    <h2 class="rv">My corner of the <em>internet</em>.</h2>
+    <div class="widgets">
+
+      <div class="w w2 wtall rv" id="ghW">
+        <div class="wt"><span class="mono">GitHub · live</span><span class="chip">API</span></div>
+        <div class="gh-top"><img id="ghAv" alt="" src="assets/freakk-profile.png"><div><b id="ghName">arghyadeepmallick7</b><div class="mono" id="ghBio">loading…</div></div></div>
+        <div class="gh-stats"><div><b id="ghRepos">–</b><span class="mono">repos</span></div><div><b id="ghFol">–</b><span class="mono">followers</span></div><div><b id="ghStar">–</b><span class="mono">stars</span></div></div>
+        <div class="gh-repos" id="ghList"></div>
+        <a class="go" style="display:inline-block;margin-top:1rem;color:var(--accent)" href="https://github.com/arghyadeepmallick7" target="_blank" rel="noreferrer">Open GitHub →</a>
+      </div>
+
+      <div class="w w2 wtall term rv">
+        <div class="bar"><i></i><i></i><i></i><span class="mono">freakk@os ~ try "help"</span></div>
+        <div class="out" id="tOut"></div>
+        <form id="tForm"><span>❯</span><input id="tIn" aria-label="Terminal command" autocomplete="off" spellcheck="false" placeholder="type a command…"></form>
+      </div>
+
+      <div class="w clockw rv">
+        <div class="face" id="face"><i class="hh"></i><i class="mm"></i><i class="ss"></i></div>
+        <div class="big" id="bigTime">--:--</div>
+        <span class="mono" id="dayPart">India · IST</span>
+      </div>
+
+      <div class="w rv">
+        <div class="wt"><span class="mono">Theme</span><span class="chip">pick</span></div>
+        <p style="color:var(--dim);font-size:.9rem;margin-bottom:.6rem">Change the site's accent colour.</p>
+        <div class="swatches" id="swatches"></div>
+      </div>
+
+      <div class="w w2 now rv">
+        <div class="wt"><span class="mono">Now</span><span class="chip">status</span></div>
+        <ul>
+          <li><span>Building</span><span>Freakk OS · new websites</span></li>
+          <li><span>Stack of choice</span><span>React · Three.js · Discord.js</span></li>
+          <li><span>Open to</span><span>Freelance & collabs</span></li>
+          <li><span>Reply time</span><span>Usually within a day</span></li>
+        </ul>
+      </div>
+
+      <div class="w w2 dc rv">
+        <div class="wt"><span class="mono" style="color:#949ba4">#general · preview</span><span class="chip" style="border-color:#3a3c42;color:#949ba4">Discord</span></div>
+        <div class="msg">
+          <img src="assets/freakk-os-icon.jpg" alt="">
+          <div style="flex:1">
+            <div class="name">Freakk OS<em>APP</em></div>
+            <div class="cmd">used <span style="color:#c9cdfb">/help</span></div>
+            <div class="embed"><b>Freakk OS — commands</b><code>/mod</code> moderation tools · <code>/auto</code> automations · <code>/setup</code> server setup</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="w w2 rv">
+        <div class="wt"><span class="mono">Stack orbit</span><span class="chip">tools</span></div>
+        <div class="orbit">
+          <div class="ringo" style="width:150px;height:150px;--t:16s"><span>React</span><span class="r">Node.js</span></div>
+          <div class="ringo" style="width:260px;height:110px;--t:22s"><span>Three.js</span><span class="r">Python</span></div>
+          <div class="ringo" style="width:340px;height:150px;--t:30s"><span>Discord.js</span><span class="r">Java</span></div>
+          <div class="core">F</div>
+        </div>
+      </div>
+
+      <div class="w likew rv">
+        <button class="heart" id="heart" aria-pressed="false" aria-label="Like this site">♥</button>
+        <span class="mono" id="likeTxt">Like this site?</span>
+      </div>
+
+      <div class="w w3 rv" style="display:flex;flex-direction:column;justify-content:space-between">
+        <div class="wt"><span class="mono">Got a project?</span><span class="chip">open</span></div>
+        <p style="font-family:var(--display);font-size:1.3rem;line-height:1.2">Five questions. One reply.</p>
+        <button class="btn solid" data-hire style="justify-content:center">Hire me <span class="arr">→</span></button>
+      </div>
+
     </div>
   </div>
 </section>
@@ -449,6 +600,7 @@ building something cool ▍</pre>
 <script>
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let ACC = "167,139,250"; // accent as r,g,b for the canvas
 
 // Data
 const roles = ["animated websites.", "Discord bots.", "Minecraft systems.", "automation.", "custom apps."];
@@ -527,7 +679,7 @@ function frame(t){
     const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx,dy), push = Math.max(0, 1 - d/160);
     const wave = Math.sin(t/1400 + p.x/120 + p.y/160) * 2;
     const x = p.x + (d ? dx/d : 0) * push * 18, y = p.y + wave + (d ? dy/d : 0) * push * 18;
-    cx.fillStyle = push > 0 ? `rgba(167,139,250,${.25 + push*.75})` : "rgba(255,255,255,.09)";
+    cx.fillStyle = push > 0 ? `rgba(${ACC},${.25 + push*.75})` : "rgba(255,255,255,.09)";
     cx.fillRect(x, y, 1.6 + push*1.6, 1.6 + push*1.6);
   }
   if (!reduce) requestAnimationFrame(frame);
@@ -643,6 +795,97 @@ F.addEventListener("submit", async e => {
 });
 // command palette entry
 const _run = run; run = c => c && c[1] === "hire" ? (close(), openHire()) : _run(c);
+
+
+// ===== Widgets =====
+// GitHub (public API, no key; 60 requests/hour per visitor)
+(async () => {
+  const U = "arghyadeepmallick7", esc = t => String(t ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  try {
+    const [u, repos] = await Promise.all([
+      fetch(`https://api.github.com/users/${U}`).then(r => { if (!r.ok) throw r.status; return r.json(); }),
+      fetch(`https://api.github.com/users/${U}/repos?sort=updated&per_page=100`).then(r => r.ok ? r.json() : [])
+    ]);
+    $("#ghAv").src = u.avatar_url; $("#ghName").textContent = u.name || u.login;
+    $("#ghBio").textContent = u.bio || `@${u.login}`;
+    $("#ghRepos").textContent = u.public_repos; $("#ghFol").textContent = u.followers;
+    $("#ghStar").textContent = repos.reduce((n, r) => n + r.stargazers_count, 0);
+    $("#ghList").innerHTML = repos.filter(r => !r.fork).slice(0, 4).map(r =>
+      `<a href="${esc(r.html_url)}" target="_blank" rel="noreferrer"><span>${esc(r.name)}</span><small>${esc(r.language || "")} · ${new Date(r.pushed_at).toLocaleDateString("en-IN",{day:"numeric",month:"short"})}</small></a>`).join("")
+      || `<span class="mono">No public repos yet</span>`;
+  } catch { $("#ghBio").textContent = "Couldn't reach GitHub right now"; }
+})();
+
+// Terminal
+const tOut = $("#tOut"), tIn = $("#tIn");
+const print = (html) => { tOut.innerHTML += html + "\n"; tOut.scrollTop = tOut.scrollHeight; };
+const TCMD = {
+  help: () => 'commands: <span class="h">about projects skills socials hire github time clear</span>',
+  about: () => "Freakk (Arghyadeep) — developer, programmer & digital creator.\nWebsites, Discord bots, Minecraft systems, automation, apps.",
+  projects: () => "• Freakk OS — Discord bot (moderation, automation)\n• TTS Bot — text-to-speech in voice channels\n• Websites — animated 2D/3D\n• Minecraft systems — plugins & servers",
+  skills: () => skills.join(" · "),
+  socials: () => "github    arghyadeepmallick7\ninstagram @freakking.arghya\nyoutube   @freakk-x\ndiscord   freakk.x",
+  github: () => (window.open("https://github.com/arghyadeepmallick7", "_blank", "noopener"), "opening github…"),
+  hire: () => (setTimeout(openHire, 300), "opening the hire form…"),
+  time: () => new Date().toLocaleString("en-IN", {timeZone:"Asia/Kolkata"}) + " IST",
+  sudo: () => "nice try 😏",
+  clear: () => (tOut.innerHTML = "", null)
+};
+print('<span class="h">Freakk OS v1.0</span> — type <span class="u">help</span> to start.');
+$("#tForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const c = tIn.value.trim().toLowerCase(); tIn.value = "";
+  if (!c) return;
+  print(`<span class="u">❯</span> ${c.replace(/[<>&]/g, "")}`);
+  const r = TCMD[c.split(" ")[0]] ? TCMD[c.split(" ")[0]]() : `command not found: ${c.replace(/[<>&]/g, "")} — try help`;
+  if (r !== null) print(r);
+});
+
+// Analog clock (IST)
+const face = $("#face");
+for (let i = 0; i < 12; i++) { const b = document.createElement("b"); b.style.transform = `rotate(${i*30}deg)`; face.appendChild(b); }
+function clockTick(){
+  const t = new Date(new Date().toLocaleString("en-US", {timeZone:"Asia/Kolkata"}));
+  const s = t.getSeconds(), m = t.getMinutes() + s/60, h = (t.getHours() % 12) + m/60;
+  face.querySelector(".hh").style.transform = `rotate(${h*30}deg)`;
+  face.querySelector(".mm").style.transform = `rotate(${m*6}deg)`;
+  face.querySelector(".ss").style.transform = `rotate(${s*6}deg)`;
+  $("#bigTime").textContent = t.toLocaleTimeString("en-IN", {hour:"2-digit", minute:"2-digit"});
+  const H = t.getHours();
+  $("#dayPart").textContent = (H < 5 ? "🌙 Late night" : H < 12 ? "☀️ Morning" : H < 17 ? "🌤 Afternoon" : H < 21 ? "🌆 Evening" : "🌙 Night") + " in India";
+}
+clockTick(); setInterval(clockTick, 1000);
+
+// Accent picker (remembered on this device)
+const ACCENTS = ["#a78bfa", "#5eead4", "#c8ff3d", "#ff4d6d", "#ffb547", "#60a5fa"];
+function setAccent(hex){
+  document.documentElement.style.setProperty("--accent", hex);
+  ACC = [1,3,5].map(i => parseInt(hex.slice(i, i+2), 16)).join(",");
+  document.querySelectorAll("#swatches button").forEach(b => b.classList.toggle("on", b.dataset.c === hex));
+  try { localStorage.setItem("accent", hex); } catch {}
+}
+$("#swatches").innerHTML = ACCENTS.map(c => `<button style="--c:${c}" data-c="${c}" aria-label="Accent ${c}"></button>`).join("");
+$("#swatches").addEventListener("click", e => { const b = e.target.closest("button"); b && setAccent(b.dataset.c); });
+let saved = null; try { saved = localStorage.getItem("accent"); } catch {}
+setAccent(ACCENTS.includes(saved) ? saved : ACCENTS[0]);
+
+// Like (only remembered on this device; there's no public counter)
+const heart = $("#heart");
+const setLike = on => { heart.classList.toggle("on", on); heart.setAttribute("aria-pressed", on); $("#likeTxt").textContent = on ? "Thanks! ♥" : "Like this site?"; };
+let liked = false; try { liked = localStorage.getItem("liked") === "1"; } catch {}
+setLike(liked);
+heart.addEventListener("click", e => {
+  liked = !liked; setLike(liked); try { localStorage.setItem("liked", liked ? "1" : "0"); } catch {}
+  if (!liked || reduce) return;
+  const box = heart.parentElement, r = box.getBoundingClientRect(), hr = heart.getBoundingClientRect();
+  for (let i = 0; i < 12; i++) {
+    const s = document.createElement("i"), a = i / 12 * Math.PI * 2;
+    s.className = "spark"; s.style.left = (hr.left - r.left + hr.width/2) + "px"; s.style.top = (hr.top - r.top + hr.height/2) + "px";
+    s.style.background = i % 2 ? "#ff4d6d" : "var(--accent)";
+    s.style.setProperty("--dx", Math.cos(a) * 60 + "px"); s.style.setProperty("--dy", Math.sin(a) * 60 + "px");
+    box.appendChild(s); setTimeout(() => s.remove(), 700);
+  }
+});
 
 // ===== Extra UI =====
 // scroll progress + floating Hire me button
