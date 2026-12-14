@@ -871,8 +871,9 @@ F.addEventListener("submit", async e => {
   sending = true; btn.disabled = true; txt.textContent = "Sending…";
   try {
     // FormSubmit forwards the enquiry to your inbox; no account needed (first one sends an activation email)
+    // give up after 20s so a slow FormSubmit never leaves the button stuck on "Sending…"
     const res = await fetch(`https://formsubmit.co/ajax/${INBOX}`, {
-      method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      method: "POST", signal: AbortSignal.timeout(20000), headers: {"Content-Type": "application/json", "Accept": "application/json"},
       body: JSON.stringify({ ...data, _subject: `New project enquiry — ${data.Name}`, _replyto: data.Email, _template: "table", _captcha: "false" })
     });
     const out = await res.json().catch(() => ({}));
