@@ -92,6 +92,8 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .portrait .count{position:absolute;top:1rem;right:1rem;z-index:3;padding:.35rem .6rem;border-radius:99px;background:rgba(7,7,10,.6);backdrop-filter:blur(8px);border:1px solid #ffffff14;color:#ecebf2}
 .portrait .hint{position:absolute;top:1rem;left:1rem;z-index:3;padding:.35rem .6rem;border-radius:99px;background:rgba(7,7,10,.6);backdrop-filter:blur(8px);border:1px solid #ffffff14;color:#ecebf2;opacity:0;transition:opacity .3s}
 .portrait:hover .hint{opacity:1}
+.portrait .hint,.portrait .count{pointer-events:none}
+@media(hover:none){.portrait .hint{opacity:1}}
 .portrait .tag{position:absolute;left:1rem;bottom:1rem;right:1rem;display:flex;justify-content:space-between;padding:.7rem 1rem;border-radius:14px;background:rgba(7,7,10,.65);backdrop-filter:blur(10px);border:1px solid #ffffff14;font-size:.82rem}
 .about p.lead{font-size:clamp(1.1rem,1.8vw,1.4rem);line-height:1.6;color:var(--dim);margin:1.5rem 0 2rem}
 .about p.lead b{color:var(--text);font-weight:500}
