@@ -849,6 +849,7 @@ H.addEventListener("click", e => { if (e.target === H || e.target.closest("[data
 F.addEventListener("change", () => $("#hmNext").disabled = !stepValid(step));
 $("#hmBack").addEventListener("click", () => show(Math.max(1, step - 1)));
 addEventListener("keydown", e => { if (e.key === "Escape" && H.classList.contains("open")) closeHire(); });
+const W3F_KEY = "db4c402b-d60f-4e77-b815-b2d477fa7c5b";
 const INBOX = "arghyadeepmallick7@gmail.com";
 let sending = false;
 F.addEventListener("submit", async e => {
@@ -870,14 +871,14 @@ F.addEventListener("submit", async e => {
   const btn = $("#hmNext"), txt = $("#hmNextTxt");
   sending = true; btn.disabled = true; txt.textContent = "Sending…";
   try {
-    // FormSubmit forwards the enquiry to your inbox; no account needed (first one sends an activation email)
-    // give up after 20s so a slow FormSubmit never leaves the button stuck on "Sending…"
-    const res = await fetch(`https://formsubmit.co/ajax/${INBOX}`, {
-      method: "POST", signal: AbortSignal.timeout(20000), headers: {"Content-Type": "application/json", "Accept": "application/json"},
-      body: JSON.stringify({ ...data, _subject: `New project enquiry — ${data.Name}`, _replyto: data.Email, _template: "table", _captcha: "false" })
+    // Web3Forms forwards the enquiry to your inbox (the access key is public by design)
+    const res = await fetch("https://api.web3forms.com/submit", {
+      method: "POST", headers: {"Content-Type": "application/json", "Accept": "application/json"},
+      signal: AbortSignal.timeout(20000), // never leave the button stuck on "Sending…"
+      body: JSON.stringify({ access_key: W3F_KEY, subject: `New project enquiry — ${data.Name}`, from_name: "Freakk portfolio", replyto: data.Email, ...data })
     });
     const out = await res.json().catch(() => ({}));
-    if (!res.ok || String(out.success) !== "true") throw new Error(out.message || res.status);
+    if (!res.ok || out.success !== true) throw new Error(out.message || res.status);
     $("#hmDoneTitle").textContent = "Enquiry sent!";
     $("#hmDoneText").innerHTML = `Thanks, ${data.Name.split(" ")[0].replace(/[<>&]/g, "")}. I'll reply to <b>${data.Email.replace(/[<>&]/g, "")}</b> soon.`;
   } catch (err) {
