@@ -119,26 +119,44 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .terminal pre{padding:1rem 1.2rem;line-height:1.8;color:var(--dim);white-space:pre-wrap}
 .terminal .c{color:var(--accent2)} .terminal .v{color:var(--hot)}
 
-/* bento projects */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:minmax(210px,auto);gap:1rem;margin-top:3rem}
-.card{position:relative;grid-column:span 2;border:1px solid var(--line);border-radius:24px;background:var(--bg2);padding:1.6rem;overflow:hidden;
-  display:flex;flex-direction:column;justify-content:space-between;transition:transform .3s,border-color .3s;isolation:isolate}
-.card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .3s;
-  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(167,139,250,.18),transparent 60%)}
-.card:hover{border-color:#ffffff26}
-.card:hover::before{opacity:1}
-.card.big{grid-column:span 4;grid-row:span 2}
-.card.wide{grid-column:span 3}
-.card h3{font-family:var(--display);font-weight:600;font-size:clamp(1.3rem,2.2vw,1.8rem);letter-spacing:-.02em;margin:.5rem 0}
-.card p{color:var(--dim);line-height:1.55;font-size:.95rem;max-width:44ch}
-.card .top{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
-.card .ico{width:64px;height:64px;border-radius:16px;object-fit:cover;border:1px solid var(--line)}
-.card.big .ico{width:110px;height:110px;border-radius:26px}
-.card .glyph{font-size:2rem;line-height:1}
 .chip{display:inline-block;padding:.3rem .65rem;border-radius:99px;border:1px solid var(--line);font:500 .7rem var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
-.card .go{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.2rem;color:var(--accent);font-weight:500;font-size:.9rem}
-.card .orb{position:absolute;right:-80px;bottom:-80px;width:320px;height:320px;border-radius:50%;z-index:-1;
-  background:conic-gradient(from 0deg,var(--accent),var(--accent2),#f472b6,var(--accent));filter:blur(60px);opacity:.25;animation:spin 14s linear infinite}
+/* work: one folder per category; cards peek out and fan up on hover / keyboard focus */
+.folders{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;margin-top:12rem}
+.folder{position:relative;height:190px;--a:var(--accent);--s:0px}
+.folder:first-child{--s:100px}
+.folder .front{position:absolute;inset:auto 0 0 0;height:118px;z-index:2;border-radius:6px 20px 20px 20px;padding:1rem 1.1rem;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:.2rem;border:1px solid color-mix(in srgb,var(--a) 40%,transparent);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--a) 34%,transparent),transparent 75%),#1a1724;backdrop-filter:blur(12px);
+  box-shadow:0 -10px 34px rgba(0,0,0,.45),inset 0 1px 0 #ffffff1f;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);outline:none}
+.folder .front::before{content:"";position:absolute;left:-1px;top:-18px;width:44%;height:20px;border-radius:12px 12px 0 0;
+  background:color-mix(in srgb,var(--a) 30%,#1a1724);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-bottom:0}
+.folder .front b{font:700 1.15rem var(--display);letter-spacing:-.01em}
+.folder .front span{font:.68rem var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.paper{position:absolute;left:50%;bottom:40px;width:168px;height:218px;margin-left:-84px;padding:.8rem;border-radius:16px;background:var(--bg2);border:1px solid var(--line);
+  display:flex;flex-direction:column;gap:.3rem;z-index:1;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.4);
+  transform:translate(calc(var(--o) * 22px),0) rotate(calc(var(--o) * 7deg));transform-origin:50% 130%;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .25s}
+.paper .pt{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.2rem}
+.paper .ico,.paper .pg{width:40px;height:40px;border-radius:11px;object-fit:cover;border:1px solid var(--line)}
+.paper .pg{display:grid;place-items:center;font-size:1.2rem;background:var(--bg)}
+.paper .shot{width:calc(100% + 1.6rem);margin:-.8rem -.8rem .2rem;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.paper .chip{font-size:.6rem;padding:.2rem .5rem}
+.paper h3{font:600 .98rem var(--display);letter-spacing:-.01em}
+.paper p{color:var(--dim);font-size:.74rem;line-height:1.42}
+.paper .go{margin-top:auto;color:var(--accent);font-size:.74rem;font-weight:500}
+.paper:hover{border-color:var(--a)}
+/* the whole folder (front + its cards) is the hover zone, so moving between cards never closes it */
+.folder:is(:hover,:has(:focus-visible)){z-index:5}
+.folder:is(:hover,:has(:focus-visible)) .front{transform:perspective(700px) rotateX(-18deg)}
+.folder:is(:hover,:has(:focus-visible)) .paper{z-index:3;transform:translate(calc(var(--o) * 160px + var(--s)),-108px) rotate(calc(var(--o) * 2deg))}
+@media (max-width:1100px){.folders{grid-template-columns:repeat(3,1fr);row-gap:13rem}}
+@media (max-width:820px),(hover:none){
+  .folders{display:flex;flex-direction:column;gap:1.6rem;margin-top:2rem}
+  .folder{height:auto;display:flex;flex-direction:column}
+  .folder .front{position:relative;height:auto;transform:none!important;padding:.9rem 1.1rem;border-radius:16px;order:-1}.folder .front::before{display:none}
+  .folder .front span::after{content:" · swipe →"}
+  .papers{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.8rem .2rem .4rem}
+  .paper{position:relative;left:0;bottom:0;margin:0;flex:0 0 210px;height:auto;min-height:200px;transform:none!important;scroll-snap-align:start}
+}
 @keyframes spin{to{transform:rotate(360deg)}}
 
 /* services */
@@ -220,6 +238,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .opt input:checked+span::before{background:#0f0f16;border-color:#0f0f16;box-shadow:inset 0 0 0 3px #d6d6e6}
 .opt input:focus-visible+span{outline:2px solid var(--focus);outline-offset:2px}
 .fld{margin-bottom:1rem}
+.dcdm{display:flex;align-items:center;gap:.9rem;padding:.9rem 1.1rem;border-radius:16px;background:#5865f2;color:#fff;margin:.4rem 0 .2rem;transition:transform .2s,filter .2s}
+.dcdm:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.dcdm svg{width:30px;height:30px;flex:none}.dcdm b{display:block;font-size:1rem}.dcdm small{font:.72rem var(--mono);opacity:.85}
+.or{display:flex;align-items:center;gap:.8rem;margin:1rem 0;color:var(--dim);font:.72rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
 .fld label{display:block;font:.72rem "Space Mono",var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.45rem}
 .fld label small{text-transform:none;letter-spacing:0;color:#6f7092}
 .fld input,.fld textarea{width:100%;padding:.95rem 1rem;border:1px solid var(--edge);border-radius:12px;background:var(--field);color:var(--ink);font:.95rem var(--body);outline:none;transition:.2s}
@@ -245,7 +268,9 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .hm .done p b{color:var(--ink)}
 
 /* ===== extra UI ===== */
-#progress{position:fixed;top:0;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+#progress{position:fixed;top:13px;left:0;height:2px;width:0;z-index:60;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+#buddy{position:absolute;right:-14px;top:50%;margin-top:-14px;height:28px;width:auto;pointer-events:none;transition:transform .25s;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+#buddy.back{transform:scaleX(-1)}
 .ring{opacity:0;position:fixed;width:34px;height:34px;border:1px solid #ffffff55;border-radius:50%;pointer-events:none;z-index:250;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,border-color .25s;mix-blend-mode:difference}
 .ring.hover{width:64px;height:64px;background:#fff;border-color:#fff}
 @media(hover:none){.ring{display:none}}
@@ -274,7 +299,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .toast.show{transform:translate(-50%,0)}
 @media(max-width:900px){.process{grid-template-columns:1fr 1fr}.opts{grid-template-columns:1fr}}
 /* ===== Widgets ===== */
-.widgets{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto);gap:1rem;margin-top:3rem}
+.widgets{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(190px,auto);gap:1rem;margin-top:3rem}
 .w{position:relative;border:1px solid var(--line);border-radius:24px;background:var(--bg2);padding:1.3rem;overflow:hidden;transition:border-color .3s,transform .3s}
 .w:hover{border-color:#ffffff26}
 .w .wt{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem}
@@ -328,6 +353,41 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 .dc .embed b{display:block;color:#fff;margin-bottom:.3rem}
 .dc .embed code{background:#1e1f22;padding:.05rem .3rem;border-radius:3px;font-size:.78rem}
 /* like */
+.holo{grid-row:span 2;display:grid;place-items:center;padding:1rem;perspective:900px;background:radial-gradient(circle at 50% 35%,#a78bfa1f,transparent 65%),var(--bg2)}
+@property --ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+.hcard{position:relative;width:100%;max-width:230px;aspect-ratio:5/7;border-radius:18px;padding:.9rem;display:flex;flex-direction:column;gap:.5rem;overflow:hidden;isolation:isolate;
+  background:linear-gradient(165deg,#1b1a22,#0b0b10 60%,#16141f);box-shadow:0 22px 50px rgba(0,0,0,.6),0 0 40px #a78bfa22;
+  transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .15s ease-out;--x:50%;--y:30%}
+/* spinning chrome/lavender rim */
+.hcard::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;z-index:3;pointer-events:none;
+  background:conic-gradient(from var(--ang),#ffffff10,#e9e6ff 10%,#ffffff10 22%,#a78bfa 40%,#ffffff10 55%,#f5f5ff 70%,#ffffff10 85%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hcSpin 5s linear infinite}
+@keyframes hcSpin{to{--ang:360deg}}
+.hcard canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hc-top{display:flex;justify-content:space-between;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#cfcbe6;position:relative;z-index:1}
+.hc-top span:last-child{background:linear-gradient(90deg,#fff,#a78bfa,#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hcText 3s linear infinite}
+@keyframes hcText{to{background-position:-200% 0}}
+.hc-art{flex:1;min-height:0;border-radius:12px;display:grid;place-items:center;position:relative;overflow:hidden;
+  background:radial-gradient(circle at 50% 45%,#2c2840,#0a0a0e 72%);border:1px solid #ffffff14}
+.hc-art::after{content:"";position:absolute;width:140%;height:140%;background:conic-gradient(from 0deg,transparent,#a78bfa2a,transparent 30%,#ffffff1c,transparent 60%);animation:hcSpin2 9s linear infinite}
+@keyframes hcSpin2{to{transform:rotate(360deg)}}
+.hc-art img{position:relative;z-index:1;width:70%;height:auto;filter:drop-shadow(0 0 14px #a78bfa66) drop-shadow(0 10px 18px rgba(0,0,0,.7));animation:hcFloat 4s ease-in-out infinite}
+@keyframes hcFloat{50%{transform:translateY(-7px) rotate(-3deg) scale(1.03)}}
+.hc-name{font:700 1.15rem var(--display);position:relative;z-index:1}.hc-name small{display:block;font:.6rem var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase}
+.hc-stats{list-style:none;display:grid;gap:.28rem;position:relative;z-index:1}
+.hc-stats li{display:grid;grid-template-columns:3.6rem 1fr;align-items:center;font:.6rem var(--mono);color:var(--dim);text-transform:uppercase}
+.hc-stats i{height:5px;border-radius:9px;background:#ffffff12;position:relative;overflow:hidden}
+.hc-stats i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);border-radius:9px;background:linear-gradient(90deg,#8f86b8,#e9e6ff 50%,#a78bfa);background-size:200% 100%;animation:hcText 2.4s linear infinite}
+/* sheen: sweeps across on its own, and follows the pointer on hover */
+.hc-foil{position:absolute;inset:-40%;z-index:2;pointer-events:none;mix-blend-mode:overlay;
+  background:linear-gradient(115deg,transparent 40%,#ffffffaa 48%,#d8ceff 50%,#ffffffaa 52%,transparent 60%);animation:hcSweep 3.6s ease-in-out infinite}
+@keyframes hcSweep{0%,35%{transform:translateX(-60%)}75%,100%{transform:translateX(60%)}}
+.hc-glare{position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(circle at var(--x) var(--y),#ffffff38,transparent 45%);opacity:0;transition:opacity .3s}
+.holo:hover .hc-glare{opacity:1}
+.hc-hint{position:absolute;bottom:.7rem;font-size:.6rem;color:var(--dim);letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+@media (prefers-reduced-motion:reduce){.hcard *,.hcard::before{animation:none!important}}
+html[data-theme=light] .hcard{background:linear-gradient(165deg,#f4f2fb,#fff 60%,#eeeaff);box-shadow:0 20px 40px rgba(40,30,90,.18)}
+html[data-theme=light] .hc-top{color:#4b3fa0}html[data-theme=light] .hc-art{background:radial-gradient(circle at 50% 45%,#e3dcff,#f8f7ff 72%)}
 .likew{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;text-align:center}
 .heart{width:72px;height:72px;border-radius:50%;border:1px solid var(--line);background:#ffffff06;font-size:2rem;cursor:pointer;transition:transform .2s;color:var(--dim)}
 .heart:hover{transform:scale(1.08)}
@@ -352,8 +412,6 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 @media(max-width:900px){
   .hero-row,.about{grid-template-columns:1fr}
   .cta{justify-content:flex-start}
-  .bento{grid-template-columns:1fr 1fr}
-  .card,.card.wide{grid-column:span 2}.card.big{grid-column:span 2;grid-row:auto}
   .svc{grid-template-columns:2.5rem 1fr}.svc p,.svc .a{display:none}
   .socials{grid-template-columns:1fr 1fr}
   .nav .hide{display:none}
@@ -369,8 +427,10 @@ html[data-theme=light] .nav .k kbd{background:#14131c10}
 html[data-theme=light] .btn.solid,html[data-theme=light] .nav .hire{color:#fff}
 html[data-theme=light] .btn.solid:hover,html[data-theme=light] .nav .hire:hover{color:#000}
 html[data-theme=light] .toast{color:#fff}
-html[data-theme=light] .card,html[data-theme=light] .w,html[data-theme=light] .pstep,html[data-theme=light] .terminal{box-shadow:0 10px 30px rgba(40,30,90,.06)}
-html[data-theme=light] .card:hover,html[data-theme=light] .w:hover{border-color:#14131c30}
+html[data-theme=light] .paper,html[data-theme=light] .w,html[data-theme=light] .pstep,html[data-theme=light] .terminal{box-shadow:0 10px 30px rgba(40,30,90,.06)}
+html[data-theme=light] .w:hover{border-color:#14131c30}
+html[data-theme=light] .folder .front{background:linear-gradient(160deg,color-mix(in srgb,var(--a) 40%,transparent),transparent 75%),#f3f0ff;box-shadow:0 -10px 30px rgba(40,30,90,.12)}
+html[data-theme=light] .folder .front::before{background:color-mix(in srgb,var(--a) 30%,#f3f0ff)}
 html[data-theme=light] .terminal .bar i{background:#d9d7e3}
 html[data-theme=light] .orbit .ringo{border-color:#14131c1f}
 html[data-theme=light] .orbit .ringo span{background:#fff}
@@ -419,7 +479,7 @@ html[data-theme=light] .tsw .cloud{opacity:.95;transform:none}
 </style>
 </head>
 <body>
-<div id="progress" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true"><img id="buddy" src="assets/scroll-buddy.png" alt="" onerror="this.remove()"></div>
 <div class="ring" id="ring" aria-hidden="true"></div>
 <canvas id="field" aria-hidden="true"></canvas>
 <div class="cursor-glow" id="glow" aria-hidden="true"></div>
@@ -492,32 +552,44 @@ building something cool ▍</pre>
   <div class="wrap">
     <p class="mono label rv">Selected work</p>
     <h2 class="rv">Things I've <em>built</em>.</h2>
-    <div class="bento">
-      <article class="card big rv">
-        <div class="orb"></div>
-        <div class="top"><img class="ico" src="assets/freakk-os-icon.jpg" alt="Freakk OS icon" loading="lazy"><span class="chip">Discord bot</span></div>
-        <div>
-          <h3>Freakk OS</h3>
-          <p>Custom Discord bot with automation, server management and moderation systems — built for real communities.</p>
-          <a class="go" href="https://discord.com/oauth2/authorize?client_id=1547164120409968640&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noreferrer">Invite to Discord →</a>
+    <div class="folders rv">
+      <div class="folder" style="--a:#7c8cff">
+        <div class="papers">
+          <article class="paper" style="--o:-1"><div class="pt"><img class="ico" src="assets/freakk-os-icon.jpg" alt="" loading="lazy"><span class="chip">Bot</span></div><h3>Freakk OS</h3><p>Automation, server management and moderation for real communities.</p><a class="go" href="https://discord.com/oauth2/authorize?client_id=1547164120409968640&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noreferrer">Invite →</a></article>
+          <article class="paper" style="--o:0"><div class="pt"><img class="ico" src="assets/chat-yaps.png" alt="" loading="lazy"><span class="chip">Bot</span></div><h3>Chat Yaps</h3><p>Turns chat messages into natural voice in voice channels.</p></article>
+          <article class="paper" style="--o:1"><div class="pt"><span class="pg">#</span><span class="chip">Servers</span></div><h3>Server builds</h3><p>Made and developed many Discord servers, fully automated.</p></article>
         </div>
-      </article>
-      <article class="card rv">
-        <div class="top"><img class="ico" src="assets/tts_bot.webp" alt="TTS Bot icon" loading="lazy"><span class="chip">Discord bot</span></div>
-        <div><h3>TTS Bot</h3><p>Turns chat messages into natural voice inside Discord voice channels.</p></div>
-      </article>
-      <article class="card rv">
-        <div class="top"><span class="glyph">◐</span><span class="chip">Web</span></div>
-        <div><h3>Websites</h3><p>Animated 2D &amp; 3D sites with smooth motion and premium interfaces.</p></div>
-      </article>
-      <article class="card wide rv">
-        <div class="top"><span class="glyph">⛏</span><span class="chip">Gaming</span></div>
-        <div><h3>Minecraft Systems</h3><p>Server development, plugins, custom systems and Minecraft client applications.</p></div>
-      </article>
-      <article class="card wide rv">
-        <div class="top"><span class="glyph">⚗</span><span class="chip">Lab</span></div>
-        <div><h3>Experiments</h3><p>Tools, automations and side projects pushing new ideas forward.</p></div>
-      </article>
+        <div class="front" tabindex="0"><b>Discord</b><span>3 projects</span></div>
+      </div>
+      <div class="folder" style="--a:#5eead4">
+        <div class="papers">
+          <article class="paper" style="--o:-0.5"><div class="pt"><img class="ico" src="assets/dm-console.svg" alt="" loading="lazy"><span class="chip">Tool</span></div><h3>DM Console</h3><p>Local dashboard for Discord DMs: message up to 10 friends and auto-reply to scam DMs.</p><a class="go" href="https://github.com/arghyadeepmallick7/dm-console" target="_blank" rel="noreferrer">GitHub →</a></article>
+          <article class="paper" style="--o:0.5"><div class="pt"><span class="pg">⚙</span><span class="chip">Scripts</span></div><h3>Custom automations</h3><p>Bots and scripts that take repetitive jobs off your hands.</p></article>
+        </div>
+        <div class="front" tabindex="0"><b>Automation</b><span>2 projects</span></div>
+      </div>
+      <div class="folder" style="--a:#4ade80">
+        <div class="papers">
+          <article class="paper" style="--o:-1"><div class="pt"><span class="pg">⛏</span><span class="chip">Plugins</span></div><h3>Server plugins</h3><p>Custom plugins: commands, game modes, economy and moderation tools.</p></article>
+          <article class="paper" style="--o:0"><div class="pt"><span class="pg">▦</span><span class="chip">Servers</span></div><h3>Server dev</h3><p>I set up, host and develop community servers as a developer.</p></article>
+          <article class="paper" style="--o:1"><div class="pt"><span class="pg">◆</span><span class="chip">Client</span></div><h3>Client apps</h3><p>Minecraft client applications and custom systems.</p></article>
+        </div>
+        <div class="front" tabindex="0"><b>Minecraft</b><span>3 projects</span></div>
+      </div>
+      <div class="folder" style="--a:#a78bfa">
+        <div class="papers">
+          <article class="paper" style="--o:-1"><img class="shot" src="assets/site-freakkai.png" alt="Freakk.Ai website preview" loading="lazy"><h3>Freakk.Ai</h3><p>Animated 3D portfolio site.</p><a class="go" href="https://freakkai.lovable.app" target="_blank" rel="noreferrer">Visit →</a></article>
+          <article class="paper" style="--o:0"><img class="shot" src="assets/site-spinndry.png" alt="Spin &amp; Dry website preview" loading="lazy"><h3>Spin &amp; Dry</h3><p>Site for a local laundry and dry-cleaning business.</p><a class="go" href="https://spinndry-rwlhkfdh.manus.space" target="_blank" rel="noreferrer">Visit →</a></article>
+          <article class="paper" style="--o:1"><div class="pt"><span class="pg">+</span><span class="chip">More</span></div><h3>And many more</h3><p>Landing pages, portfolios and business sites. Ask me for links.</p><a class="go" href="#" data-hire>Ask me →</a></article>
+        </div>
+        <div class="front" tabindex="0"><b>Websites</b><span>3 projects</span></div>
+      </div>
+      <div class="folder" style="--a:#f472b6">
+        <div class="papers">
+          <article class="paper" style="--o:0"><div class="pt"><span class="pg">▶</span><span class="chip">Editing</span></div><h3>Video editor</h3><p>Edits for YouTube, Shorts and gaming: cuts, motion text, sound and color.</p></article>
+        </div>
+        <div class="front" tabindex="0"><b>Video editing</b><span>1 project</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -554,16 +626,6 @@ building something cool ▍</pre>
         <div class="swatches" id="swatches"></div>
       </div>
 
-      <div class="w w2 now rv">
-        <div class="wt"><span class="mono">Now</span><span class="chip">status</span></div>
-        <ul>
-          <li><span>Building</span><span>Freakk OS · new websites</span></li>
-          <li><span>Stack of choice</span><span>React · Three.js · Discord.js</span></li>
-          <li><span>Open to</span><span>Freelance & collabs</span></li>
-          <li><span>Reply time</span><span>Usually within a day</span></li>
-        </ul>
-      </div>
-
       <div class="w w2 dc rv">
         <div class="wt"><span class="mono" style="color:#949ba4">#general · preview</span><span class="chip" style="border-color:#3a3c42;color:#949ba4">Discord</span></div>
         <div class="msg">
@@ -589,6 +651,22 @@ building something cool ▍</pre>
       <div class="w likew rv">
         <button class="heart" id="heart" aria-pressed="false" aria-label="Like this site">♥</button>
         <span class="mono" id="likeTxt">Like this site?</span>
+      </div>
+
+      <div class="w holo rv">
+        <div class="hcard" id="hcard">
+          <div class="hc-top"><span class="mono">Freakk</span><span class="mono">★ Legendary</span></div>
+          <div class="hc-art"><img src="assets/icon-512.png" alt="Freakk logo" loading="lazy"></div>
+          <div class="hc-name">Freakk<small>Developer · Creator</small></div>
+          <ul class="hc-stats">
+            <li><span>Bots</span><i style="--v:95%"></i></li>
+            <li><span>Servers</span><i style="--v:90%"></i></li>
+            <li><span>Web</span><i style="--v:85%"></i></li>
+            <li><span>Edits</span><i style="--v:80%"></i></li>
+          </ul>
+          <div class="hc-foil"></div><div class="hc-glare"></div><canvas id="hcSpark" aria-hidden="true"></canvas>
+        </div>
+        <span class="mono hc-hint">move over me</span>
       </div>
 
       <div class="w w3 rv" style="display:flex;flex-direction:column;justify-content:space-between">
@@ -680,6 +758,8 @@ building something cool ▍</pre>
       <div class="step" data-step="4"><h4>Where are you at right now?</h4><div class="opts" data-name="stage" data-type="radio"></div></div>
       <div class="step" data-step="5">
         <h4>Last step: how do I reach you?</h4>
+        <a class="dcdm" href="https://discord.com/app" target="_blank" rel="noreferrer" data-user="freakk.x"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7zM8 15.3c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.4 8 10.4s2.2 1.1 2.2 2.5-1 2.4-2.2 2.4zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.5 2.2-2.5 2.2 1.1 2.2 2.5-1 2.4-2.2 2.4z"/></svg><span><b>DM me on Discord</b><small>freakk.x · tap to copy &amp; open Discord</small></span></a>
+        <p class="or"><span>or send an enquiry</span></p>
         <div class="fld"><label for="fName">Name</label><input id="fName" name="name" placeholder="Your name" autocomplete="name"><div class="err">Please enter your name.</div></div>
         <div class="fld"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" placeholder="you@example.com" autocomplete="email"><div class="err">Please enter a valid email.</div></div>
         <div class="fld"><label for="fPhone">Phone <small>(optional)</small></label><input id="fPhone" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel"></div>
@@ -764,17 +844,9 @@ if (!reduce) { scramble(mega); mega.parentElement.addEventListener("mouseenter",
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("in"), io.unobserve(e.target))), {threshold:.12});
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
 
-// Cursor glow + card spotlight + tilt
+// Cursor glow
 const glow = $("#glow");
 addEventListener("pointermove", e => { glow.style.left = e.clientX + "px"; glow.style.top = e.clientY + "px"; });
-document.querySelectorAll(".card").forEach(c => {
-  c.addEventListener("pointermove", e => {
-    const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
-    c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px");
-    if (!reduce) c.style.transform = `perspective(900px) rotateX(${(y/r.height-.5)*-5}deg) rotateY(${(x/r.width-.5)*5}deg)`;
-  });
-  c.addEventListener("pointerleave", () => c.style.transform = "");
-});
 
 // Background: drifting dot grid that bends away from the cursor
 const cv = $("#field"), cx = cv.getContext("2d");
@@ -832,7 +904,7 @@ cmds.unshift(["Hire me", "hire"]);
 
 // ===== Hire me: 5-step form =====
 const OPTIONS = {
-  services: ["Website", "Portfolio", "Discord bot", "Minecraft server / plugin", "Automation", "Custom app", "Design & thumbnails", "Something else"],
+  services: ["Website", "Portfolio", "Discord bot", "Minecraft server / plugin", "Automation", "Custom app", "Design & thumbnails", "Video editing", "Anything else (I can make it)"],
   budget:   ["Bhagwan ke naam pe 🙏", "Under ₹500", "₹500 – ₹1,000", "Above ₹1,000", "Not sure yet"],
   timeline: ["ASAP (under 1 week)", "2 – 4 weeks", "1 – 2 months", "Flexible"],
   stage:    ["Just an idea", "I have content / designs", "Improve something existing", "Need ongoing support"]
@@ -937,7 +1009,7 @@ const print = (html) => { tOut.innerHTML += html + "\n"; tOut.scrollTop = tOut.s
 const TCMD = {
   help: () => 'commands: <span class="h">about projects skills socials hire github time clear</span>',
   about: () => "Freakk (Arghyadeep) — developer, programmer & digital creator.\nWebsites, Discord bots, Minecraft systems, automation, apps.",
-  projects: () => "• Freakk OS — Discord bot (moderation, automation)\n• TTS Bot — text-to-speech in voice channels\n• Websites — animated 2D/3D\n• Minecraft systems — plugins & servers",
+  projects: () => "• Discord — Freakk OS, Chat Yaps, server builds\n• Automation — DM Console, custom scripts\n• Minecraft — plugins, servers, clients\n• Websites — freakkai.lovable.app, Spin & Dry & many more\n• Video editing — YouTube, Shorts, gaming",
   skills: () => skills.join(" · "),
   socials: () => "github    arghyadeepmallick7\ninstagram @freakking.arghya\nyoutube   @freakk-x\ndiscord   freakk.x",
   github: () => (window.open("https://github.com/arghyadeepmallick7", "_blank", "noopener"), "opening github…"),
@@ -1000,7 +1072,23 @@ heart.addEventListener("click", e => {
     s.style.setProperty("--dx", Math.cos(a) * 60 + "px"); s.style.setProperty("--dy", Math.sin(a) * 60 + "px");
     box.appendChild(s); setTimeout(() => s.remove(), 700);
   }
+  loveRain();
 });
+// burst of kisses and hearts falling from the top of the screen
+function loveRain(){
+  const em = ["💋","❤️","💕","💖","😘","💗","💘","😍"];
+  for (let i = 0; i < 45; i++) {
+    const s = document.createElement("span"), size = 18 + Math.random() * 26, sway = (Math.random() - .5) * 160, dur = 2600 + Math.random() * 2200;
+    s.textContent = em[Math.random() * em.length | 0];
+    s.style.cssText = `position:fixed;top:-60px;left:${Math.random() * 100}vw;font-size:${size}px;z-index:90;pointer-events:none;will-change:transform`;
+    document.body.appendChild(s);
+    s.animate([
+      { transform: "translate(0,0) rotate(0deg)", opacity: 1 },
+      { transform: `translate(${sway / 2}px,50vh) rotate(${(Math.random() - .5) * 180}deg)`, opacity: 1, offset: .5 },
+      { transform: `translate(${sway}px,calc(100vh + 80px)) rotate(${(Math.random() - .5) * 360}deg)`, opacity: .2 }
+    ], { duration: dur, delay: Math.random() * 900, easing: "cubic-bezier(.3,.1,.6,1)", fill: "both" }).onfinish = () => s.remove();
+  }
+}
 
 
 // ===== Theme switch with flashlight transition =====
@@ -1088,18 +1176,57 @@ const _run2 = run; run = c => c && c[1] === "theme" ? (close(), sw.click()) : _r
   });
 })();
 
+// Discord DM button: copy the username so it can be pasted into Discord's "Add friend" / search
+document.querySelectorAll(".dcdm").forEach(a => a.addEventListener("click", () => {
+  navigator.clipboard?.writeText(a.dataset.user).catch(() => {});
+  const t = $("#toast"); t.textContent = "Discord username freakk.x copied"; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200);
+}));
+
+// holographic dev card: tilt + foil follow the pointer
+const hcard = $("#hcard");
+if (hcard && !reduce) {
+  const holo = hcard.parentElement;
+  holo.addEventListener("pointermove", e => {
+    const r = hcard.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+    hcard.style.setProperty("--ry", ((px - .5) * 24) + "deg"); hcard.style.setProperty("--rx", ((.5 - py) * 24) + "deg");
+    hcard.style.setProperty("--x", (px * 100) + "%"); hcard.style.setProperty("--y", (py * 100) + "%");
+  });
+  holo.addEventListener("pointerleave", () => { hcard.style.setProperty("--rx", "0deg"); hcard.style.setProperty("--ry", "0deg"); });
+  const cv = $("#hcSpark"), g = cv.getContext("2d"); let W, H, live = false, boost = 0;
+  const fit = () => { const r = hcard.getBoundingClientRect(); W = cv.width = r.width * devicePixelRatio; H = cv.height = r.height * devicePixelRatio; };
+  const mk = () => ({ x: Math.random() * W, y: H * (.3 + Math.random() * .8), s: (1.6 + Math.random() * 3.2) * devicePixelRatio, v: (.15 + Math.random() * .45) * devicePixelRatio, t: Math.random() * 6, c: ["#ffffff", "#e3dcff", "#a78bfa", "#fde68a"][Math.random() * 4 | 0] });
+  fit(); addEventListener("resize", fit);
+  let P = Array.from({ length: 46 }, mk);
+  holo.addEventListener("pointerenter", () => boost = 1); holo.addEventListener("pointerleave", () => boost = 0);
+  const star = (x, y, r) => { g.beginPath(); g.moveTo(x, y - r); g.quadraticCurveTo(x, y, x + r, y); g.quadraticCurveTo(x, y, x, y + r); g.quadraticCurveTo(x, y, x - r, y); g.quadraticCurveTo(x, y, x, y - r); g.fill(); };
+  const tick = () => {
+    if (!live) return;
+    g.clearRect(0, 0, W, H);
+    for (const p of P) {
+      p.y -= p.v * (1 + boost * 2); p.t += .05;
+      if (p.y < -10) Object.assign(p, mk(), { y: H + 10 });
+      const a = .25 + .75 * Math.abs(Math.sin(p.t));
+      g.globalAlpha = a; g.fillStyle = p.c; g.shadowColor = p.c; g.shadowBlur = 8 * devicePixelRatio;
+      star(p.x, p.y, p.s * (1 + .6 * Math.sin(p.t)));
+    }
+    requestAnimationFrame(tick);
+  };
+  new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; if (live && !was) { fit(); tick(); } }).observe(hcard);
+}
+
 // ===== Extra UI =====
 // scroll progress + floating Hire me button
 const prog = $("#progress"), fab = $("#fab");
 addEventListener("scroll", () => {
   const h = document.documentElement, p = h.scrollTop / (h.scrollHeight - innerHeight);
   prog.style.width = (p * 100) + "%";
+  const by = $("#buddy"); if (by) by.classList.toggle("back", h.scrollTop < (prog.last ?? 0)); prog.last = h.scrollTop;
   fab.classList.toggle("show", h.scrollTop > innerHeight * .8 && $("#contact").getBoundingClientRect().top > innerHeight * .6);
 }, {passive:true});
 // cursor ring that grows over clickable things
 const ring = $("#ring");
 addEventListener("pointermove", e => { ring.style.left = e.clientX + "px"; ring.style.top = e.clientY + "px"; ring.style.opacity = 1; });
-document.addEventListener("pointerover", e => ring.classList.toggle("hover", !!e.target.closest("a,button,summary,.opt,.card")));
+document.addEventListener("pointerover", e => ring.classList.toggle("hover", !!e.target.closest("a,button,summary,.opt,.paper")));
 // magnetic buttons
 if (!reduce) document.querySelectorAll(".btn").forEach(b => {
   b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect();
