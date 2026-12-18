@@ -120,42 +120,36 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .terminal .c{color:var(--accent2)} .terminal .v{color:var(--hot)}
 
 .chip{display:inline-block;padding:.3rem .65rem;border-radius:99px;border:1px solid var(--line);font:500 .7rem var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.05em}
-/* work: one folder per category; cards peek out and fan up on hover / keyboard focus */
-.folders{display:grid;grid-template-columns:repeat(5,1fr);gap:1.2rem;margin-top:12rem}
-.folder{position:relative;height:190px;--a:var(--accent);--s:0px}
-.folder:first-child{--s:100px}
-.folder .front{position:absolute;inset:auto 0 0 0;height:118px;z-index:2;border-radius:6px 20px 20px 20px;padding:1rem 1.1rem;
-  display:flex;flex-direction:column;justify-content:flex-end;gap:.2rem;border:1px solid color-mix(in srgb,var(--a) 40%,transparent);
-  background:linear-gradient(160deg,color-mix(in srgb,var(--a) 34%,transparent),transparent 75%),#1a1724;backdrop-filter:blur(12px);
-  box-shadow:0 -10px 34px rgba(0,0,0,.45),inset 0 1px 0 #ffffff1f;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.2,1);outline:none}
-.folder .front::before{content:"";position:absolute;left:-1px;top:-18px;width:44%;height:20px;border-radius:12px 12px 0 0;
-  background:color-mix(in srgb,var(--a) 30%,#1a1724);border:1px solid color-mix(in srgb,var(--a) 40%,transparent);border-bottom:0}
-.folder .front b{font:700 1.15rem var(--display);letter-spacing:-.01em}
-.folder .front span{font:.68rem var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
-.paper{position:absolute;left:50%;bottom:40px;width:168px;height:218px;margin-left:-84px;padding:.8rem;border-radius:16px;background:var(--bg2);border:1px solid var(--line);
-  display:flex;flex-direction:column;gap:.3rem;z-index:1;overflow:hidden;box-shadow:0 12px 30px rgba(0,0,0,.4);
-  transform:translate(calc(var(--o) * 22px),0) rotate(calc(var(--o) * 7deg));transform-origin:50% 130%;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .25s}
-.paper .pt{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.2rem}
-.paper .ico,.paper .pg{width:40px;height:40px;border-radius:11px;object-fit:cover;border:1px solid var(--line)}
-.paper .pg{display:grid;place-items:center;font-size:1.2rem;background:var(--bg)}
-.paper .shot{width:calc(100% + 1.6rem);margin:-.8rem -.8rem .2rem;aspect-ratio:16/10;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
-.paper .chip{font-size:.6rem;padding:.2rem .5rem}
-.paper h3{font:600 .98rem var(--display);letter-spacing:-.01em}
-.paper p{color:var(--dim);font-size:.74rem;line-height:1.42}
-.paper .go{margin-top:auto;color:var(--accent);font-size:.74rem;font-weight:500}
-.paper:hover{border-color:var(--a)}
-/* the whole folder (front + its cards) is the hover zone, so moving between cards never closes it */
-.folder:is(:hover,:has(:focus-visible)){z-index:5}
-.folder:is(:hover,:has(:focus-visible)) .front{transform:perspective(700px) rotateX(-18deg)}
-.folder:is(:hover,:has(:focus-visible)) .paper{z-index:3;transform:translate(calc(var(--o) * 160px + var(--s)),-108px) rotate(calc(var(--o) * 2deg))}
-@media (max-width:1100px){.folders{grid-template-columns:repeat(3,1fr);row-gap:13rem}}
-@media (max-width:820px),(hover:none){
-  .folders{display:flex;flex-direction:column;gap:1.6rem;margin-top:2rem}
-  .folder{height:auto;display:flex;flex-direction:column}
-  .folder .front{position:relative;height:auto;transform:none!important;padding:.9rem 1.1rem;border-radius:16px;order:-1}.folder .front::before{display:none}
-  .folder .front span::after{content:" · swipe →"}
-  .papers{display:flex;gap:.8rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.8rem .2rem .4rem}
-  .paper{position:relative;left:0;bottom:0;margin:0;flex:0 0 210px;height:auto;min-height:200px;transform:none!important;scroll-snap-align:start}
+/* work: folder tabs pick a category; its projects show in one clean row below */
+.ftabs{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem;margin-top:3rem}
+.ftab{--a:var(--accent);position:relative;text-align:left;cursor:pointer;color:var(--text);padding:1.1rem 1.1rem 1rem;margin-top:14px;
+  border-radius:4px 18px 18px 18px;border:1px solid var(--line);background:var(--bg2);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,background .3s,box-shadow .3s}
+.ftab::before{content:"";position:absolute;left:-1px;top:-14px;width:42%;height:15px;border-radius:10px 10px 0 0;background:inherit;border:1px solid var(--line);border-bottom:0;transition:inherit}
+.ftab b{display:block;font:700 1.05rem var(--display);margin-top:.7rem}
+.ftab small{font:.66rem var(--mono);color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.fic{display:flex}.fic>*{width:30px;height:30px;border-radius:9px;margin-right:-8px;border:2px solid var(--bg2);object-fit:cover;display:grid;place-items:center;font-size:.85rem;background:var(--bg);transition:margin .35s}
+.ftab:hover{transform:translateY(-3px)}
+.ftab.on{transform:translateY(-6px);border-color:color-mix(in srgb,var(--a) 55%,transparent);
+  background:linear-gradient(160deg,color-mix(in srgb,var(--a) 26%,transparent),transparent 80%),var(--bg2);box-shadow:0 14px 34px color-mix(in srgb,var(--a) 22%,transparent)}
+.ftab.on .fic>*{margin-right:4px}
+.ftab:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+.shelf{margin-top:1.4rem}
+.set{display:none;grid-template-columns:repeat(3,1fr);gap:1rem;align-content:start}
+.set.on{display:grid}
+.paper{--a:var(--accent);position:relative;padding:1.2rem;border-radius:20px;background:var(--bg2);border:1px solid var(--line);display:flex;flex-direction:column;gap:.45rem;overflow:hidden;
+  transition:border-color .25s;animation:paperIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d) * 70ms)}
+@keyframes paperIn{from{opacity:0;transform:translateY(18px)}}
+.paper:hover{border-color:color-mix(in srgb,var(--a) 60%,transparent)}
+.paper .pt{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.3rem}
+.paper .ico,.paper .pg{width:48px;height:48px;border-radius:14px;object-fit:cover;border:1px solid var(--line)}
+.paper .pg{display:grid;place-items:center;font-size:1.3rem;background:var(--bg)}
+.paper .shot{width:calc(100% + 2.4rem);margin:-1.2rem -1.2rem .5rem;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--line)}
+.paper h3{font:600 1.2rem var(--display);letter-spacing:-.01em}
+.paper p{color:var(--dim);font-size:.9rem;line-height:1.5}
+.paper .go{margin-top:auto;padding-top:.4rem;color:var(--accent);font-size:.88rem;font-weight:500}
+@media (max-width:900px){
+  .ftabs{display:flex;overflow-x:auto;gap:.7rem;padding:0 .2rem .3rem;scroll-snap-type:x mandatory;scrollbar-width:none}.ftabs::-webkit-scrollbar{display:none}.ftab{flex:0 0 150px;scroll-snap-align:start}
+  .set{grid-template-columns:1fr}
 }
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -429,8 +423,7 @@ html[data-theme=light] .btn.solid:hover,html[data-theme=light] .nav .hire:hover{
 html[data-theme=light] .toast{color:#fff}
 html[data-theme=light] .paper,html[data-theme=light] .w,html[data-theme=light] .pstep,html[data-theme=light] .terminal{box-shadow:0 10px 30px rgba(40,30,90,.06)}
 html[data-theme=light] .w:hover{border-color:#14131c30}
-html[data-theme=light] .folder .front{background:linear-gradient(160deg,color-mix(in srgb,var(--a) 40%,transparent),transparent 75%),#f3f0ff;box-shadow:0 -10px 30px rgba(40,30,90,.12)}
-html[data-theme=light] .folder .front::before{background:color-mix(in srgb,var(--a) 30%,#f3f0ff)}
+html[data-theme=light] .ftab.on{box-shadow:0 14px 30px color-mix(in srgb,var(--a) 25%,transparent)}
 html[data-theme=light] .terminal .bar i{background:#d9d7e3}
 html[data-theme=light] .orbit .ringo{border-color:#14131c1f}
 html[data-theme=light] .orbit .ringo span{background:#fff}
@@ -552,43 +545,35 @@ building something cool ▍</pre>
   <div class="wrap">
     <p class="mono label rv">Selected work</p>
     <h2 class="rv">Things I've <em>built</em>.</h2>
-    <div class="folders rv">
-      <div class="folder" style="--a:#7c8cff">
-        <div class="papers">
-          <article class="paper" style="--o:-1"><div class="pt"><img class="ico" src="assets/freakk-os-icon.jpg" alt="" loading="lazy"><span class="chip">Bot</span></div><h3>Freakk OS</h3><p>Automation, server management and moderation for real communities.</p><a class="go" href="https://discord.com/oauth2/authorize?client_id=1547164120409968640&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noreferrer">Invite →</a></article>
-          <article class="paper" style="--o:0"><div class="pt"><img class="ico" src="assets/chat-yaps.png" alt="" loading="lazy"><span class="chip">Bot</span></div><h3>Chat Yaps</h3><p>Turns chat messages into natural voice in voice channels.</p></article>
-          <article class="paper" style="--o:1"><div class="pt"><span class="pg">#</span><span class="chip">Servers</span></div><h3>Server builds</h3><p>Made and developed many Discord servers, fully automated.</p></article>
-        </div>
-        <div class="front" tabindex="0"><b>Discord</b><span>3 projects</span></div>
+    <div class="ftabs rv" role="group" aria-label="Project categories">
+      <button class="ftab on" type="button" style="--a:#7c8cff" data-set="0" aria-pressed="true"><span class="fic"><img src="assets/freakk-os-icon.jpg" alt=""><img src="assets/chat-yaps.png" alt=""><span>#</span></span><b>Discord</b><small>3 projects</small></button>
+      <button class="ftab" type="button" style="--a:#5eead4" data-set="1" aria-pressed="false"><span class="fic"><img src="assets/dm-console.svg" alt=""><span>⚙</span></span><b>Automation</b><small>2 projects</small></button>
+      <button class="ftab" type="button" style="--a:#4ade80" data-set="2" aria-pressed="false"><span class="fic"><span>⛏</span><span>▦</span><span>◆</span></span><b>Minecraft</b><small>3 projects</small></button>
+      <button class="ftab" type="button" style="--a:#a78bfa" data-set="3" aria-pressed="false"><span class="fic"><img src="assets/site-freakkai.png" alt=""><img src="assets/site-spinndry.png" alt=""><span>+</span></span><b>Websites</b><small>3 projects</small></button>
+      <button class="ftab" type="button" style="--a:#f472b6" data-set="4" aria-pressed="false"><span class="fic"><span>▶</span></span><b>Video editing</b><small>1 project</small></button>
+    </div>
+    <div class="shelf rv">
+      <div class="set on" data-set="0" style="--a:#7c8cff">
+        <article class="paper" style="--d:0"><div class="pt"><img class="ico" src="assets/freakk-os-icon.jpg" alt="" loading="lazy"><span class="chip">Bot</span></div><h3>Freakk OS</h3><p>Automation, server management and moderation for real communities.</p><a class="go" href="https://discord.com/oauth2/authorize?client_id=1547164120409968640&permissions=8&integration_type=0&scope=bot+applications.commands" target="_blank" rel="noreferrer">Invite →</a></article>
+        <article class="paper" style="--d:1"><div class="pt"><img class="ico" src="assets/chat-yaps.png" alt="" loading="lazy"><span class="chip">Bot</span></div><h3>Chat Yaps</h3><p>Turns chat messages into natural voice in voice channels.</p></article>
+        <article class="paper" style="--d:2"><div class="pt"><span class="pg">#</span><span class="chip">Servers</span></div><h3>Server builds</h3><p>Made and developed many Discord servers, fully automated.</p></article>
       </div>
-      <div class="folder" style="--a:#5eead4">
-        <div class="papers">
-          <article class="paper" style="--o:-0.5"><div class="pt"><img class="ico" src="assets/dm-console.svg" alt="" loading="lazy"><span class="chip">Tool</span></div><h3>DM Console</h3><p>Local dashboard for Discord DMs: message up to 10 friends and auto-reply to scam DMs.</p><a class="go" href="https://github.com/arghyadeepmallick7/dm-console" target="_blank" rel="noreferrer">GitHub →</a></article>
-          <article class="paper" style="--o:0.5"><div class="pt"><span class="pg">⚙</span><span class="chip">Scripts</span></div><h3>Custom automations</h3><p>Bots and scripts that take repetitive jobs off your hands.</p></article>
-        </div>
-        <div class="front" tabindex="0"><b>Automation</b><span>2 projects</span></div>
+      <div class="set" data-set="1" style="--a:#5eead4">
+        <article class="paper" style="--d:0"><div class="pt"><img class="ico" src="assets/dm-console.svg" alt="" loading="lazy"><span class="chip">Tool</span></div><h3>DM Console</h3><p>Local dashboard for Discord DMs: message up to 10 friends and auto-reply to scam DMs.</p><a class="go" href="https://github.com/arghyadeepmallick7/dm-console" target="_blank" rel="noreferrer">GitHub →</a></article>
+        <article class="paper" style="--d:1"><div class="pt"><span class="pg">⚙</span><span class="chip">Scripts</span></div><h3>Custom automations</h3><p>Bots and scripts that take repetitive jobs off your hands.</p></article>
       </div>
-      <div class="folder" style="--a:#4ade80">
-        <div class="papers">
-          <article class="paper" style="--o:-1"><div class="pt"><span class="pg">⛏</span><span class="chip">Plugins</span></div><h3>Server plugins</h3><p>Custom plugins: commands, game modes, economy and moderation tools.</p></article>
-          <article class="paper" style="--o:0"><div class="pt"><span class="pg">▦</span><span class="chip">Servers</span></div><h3>Server dev</h3><p>I set up, host and develop community servers as a developer.</p></article>
-          <article class="paper" style="--o:1"><div class="pt"><span class="pg">◆</span><span class="chip">Client</span></div><h3>Client apps</h3><p>Minecraft client applications and custom systems.</p></article>
-        </div>
-        <div class="front" tabindex="0"><b>Minecraft</b><span>3 projects</span></div>
+      <div class="set" data-set="2" style="--a:#4ade80">
+        <article class="paper" style="--d:0"><div class="pt"><span class="pg">⛏</span><span class="chip">Plugins</span></div><h3>Server plugins</h3><p>Custom plugins: commands, game modes, economy and moderation tools.</p></article>
+        <article class="paper" style="--d:1"><div class="pt"><span class="pg">▦</span><span class="chip">Servers</span></div><h3>Server dev</h3><p>I set up, host and develop community servers as a developer.</p></article>
+        <article class="paper" style="--d:2"><div class="pt"><span class="pg">◆</span><span class="chip">Client</span></div><h3>Client apps</h3><p>Minecraft client applications and custom systems.</p></article>
       </div>
-      <div class="folder" style="--a:#a78bfa">
-        <div class="papers">
-          <article class="paper" style="--o:-1"><img class="shot" src="assets/site-freakkai.png" alt="Freakk.Ai website preview" loading="lazy"><h3>Freakk.Ai</h3><p>Animated 3D portfolio site.</p><a class="go" href="https://freakkai.lovable.app" target="_blank" rel="noreferrer">Visit →</a></article>
-          <article class="paper" style="--o:0"><img class="shot" src="assets/site-spinndry.png" alt="Spin &amp; Dry website preview" loading="lazy"><h3>Spin &amp; Dry</h3><p>Site for a local laundry and dry-cleaning business.</p><a class="go" href="https://spinndry-rwlhkfdh.manus.space" target="_blank" rel="noreferrer">Visit →</a></article>
-          <article class="paper" style="--o:1"><div class="pt"><span class="pg">+</span><span class="chip">More</span></div><h3>And many more</h3><p>Landing pages, portfolios and business sites. Ask me for links.</p><a class="go" href="#" data-hire>Ask me →</a></article>
-        </div>
-        <div class="front" tabindex="0"><b>Websites</b><span>3 projects</span></div>
+      <div class="set" data-set="3" style="--a:#a78bfa">
+        <article class="paper" style="--d:0"><img class="shot" src="assets/site-freakkai.png" alt="Freakk.Ai website preview" loading="lazy"><h3>Freakk.Ai</h3><p>Animated 3D portfolio site.</p><a class="go" href="https://freakkai.lovable.app" target="_blank" rel="noreferrer">Visit →</a></article>
+        <article class="paper" style="--d:1"><img class="shot" src="assets/site-spinndry.png" alt="Spin &amp; Dry website preview" loading="lazy"><h3>Spin &amp; Dry</h3><p>Site for a local laundry and dry-cleaning business.</p><a class="go" href="https://spinndry-rwlhkfdh.manus.space" target="_blank" rel="noreferrer">Visit →</a></article>
+        <article class="paper" style="--d:2"><div class="pt"><span class="pg">+</span><span class="chip">More</span></div><h3>And many more</h3><p>Landing pages, portfolios and business sites. Ask me for links.</p><a class="go" href="#" data-hire>Ask me →</a></article>
       </div>
-      <div class="folder" style="--a:#f472b6">
-        <div class="papers">
-          <article class="paper" style="--o:0"><div class="pt"><span class="pg">▶</span><span class="chip">Editing</span></div><h3>Video editor</h3><p>Edits for YouTube, Shorts and gaming: cuts, motion text, sound and color.</p></article>
-        </div>
-        <div class="front" tabindex="0"><b>Video editing</b><span>1 project</span></div>
+      <div class="set" data-set="4" style="--a:#f472b6">
+        <article class="paper" style="--d:0"><div class="pt"><span class="pg">▶</span><span class="chip">Editing</span></div><h3>Video editor</h3><p>Edits for YouTube, Shorts and gaming: cuts, motion text, sound and color.</p></article>
       </div>
     </div>
   </div>
@@ -994,7 +979,7 @@ const _run = run; run = c => c && c[1] === "hire" ? (close(), openHire()) : _run
       fetch(`https://api.github.com/users/${U}/repos?sort=updated&per_page=100`).then(r => r.ok ? r.json() : [])
     ]);
     $("#ghAv").src = u.avatar_url; $("#ghName").textContent = u.name || u.login;
-    $("#ghBio").textContent = u.bio || `@${u.login}`;
+    $("#ghBio").textContent = (u.bio || "").split("|")[0].trim() || `@${u.login}`; // only the first part of the bio, keeps the widget uncluttered
     $("#ghRepos").textContent = u.public_repos; $("#ghFol").textContent = u.followers;
     $("#ghStar").textContent = repos.reduce((n, r) => n + r.stargazers_count, 0);
     $("#ghList").innerHTML = repos.filter(r => !r.fork).slice(0, 4).map(r =>
@@ -1213,6 +1198,11 @@ if (hcard && !reduce) {
   };
   new IntersectionObserver(([e]) => { const was = live; live = e.isIntersecting; if (live && !was) { fit(); tick(); } }).observe(hcard);
 }
+
+// work tabs
+const ftabs = [...document.querySelectorAll(".ftab")], sets = [...document.querySelectorAll(".set")];
+const showSet = k => { ftabs.forEach(t => { const on = t.dataset.set === k; t.classList.toggle("on", on); t.setAttribute("aria-pressed", on); }); sets.forEach(x => x.classList.toggle("on", x.dataset.set === k)); };
+ftabs.forEach(t => { t.addEventListener("click", () => showSet(t.dataset.set)); t.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") showSet(t.dataset.set); }); });
 
 // ===== Extra UI =====
 // scroll progress + floating Hire me button
